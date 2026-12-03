@@ -15,14 +15,7 @@
   "sections": {
     "offer_timebar_39KLTc": {
       "disabled": false,
-      "settings": {
-        "prepend_text": "🎁 Black Friday:",
-        "append_text": "Spara 25 %! ",
-        "link": "",
-        "top_banner_text": "",
-        "countdown_date": "",
-        "fuel04_line": ""
-      },
+      "settings": {},
       "blocks": {}
     }
   }
