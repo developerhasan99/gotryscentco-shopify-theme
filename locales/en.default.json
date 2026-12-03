@@ -589,5 +589,10 @@
     "tsr_offer_heading": "Our best deal: Build your own bundle!",
     "tsr_offer_price_prefix": "Only",
     "tsr_offer_price_suffix": "per bottle"
+  },
+  "premium": {
+    "announcement": {
+      "ends_in": "Ends in"
+    }
   }
 }
