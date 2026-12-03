@@ -80,7 +80,7 @@
         "mobile_background_image": "shopify://shop_images/Magyx_Christmas_Mobile_hero.jpg",
         "image_position": "right",
         "mobile_height_vw": 0,
-        "mobile_image_position": "top",
+        "mobile_image_position": "bottom",
         "mobile_height_add": 0,
         "mobile_fit_screen": false,
         "overlay_style": "solid",
