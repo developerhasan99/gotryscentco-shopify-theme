@@ -71,7 +71,7 @@
       "type": "homepage-hero",
       "name": "Homepage Hero",
       "settings": {
-        "layout": "split",
+        "layout": "overlay",
         "text_tone": "dark",
         "mobile_buttons": "bottom",
         "color_scheme": "",
