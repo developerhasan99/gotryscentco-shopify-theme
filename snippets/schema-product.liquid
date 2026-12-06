@@ -48,12 +48,6 @@ Namespace/key can be changed below.
     }{% unless forloop.last %},{% endunless %}
     {%- endfor -%}
   ]
-  {%- if rating_value != blank and rating_count > 0 -%}
-  ,"aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "{{ rating_value }}",
-    "reviewCount": "{{ rating_count }}"
-  }
-  {%- endif -%}
+  {%- comment -%} B-009 6 Dec: aggregateRating removed here; it is emitted once in the Shopify ProductGroup (ld-add-rating). {%- endcomment -%}
 }
 </script>
