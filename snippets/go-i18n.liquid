@@ -1,6 +1,7 @@
 {%- comment -%} go-i18n: DA/FI labels for hard-coded Swedish PDP strings (store writer, 6 Dec). sv = default. {%- endcomment -%}
 {%- assign l = request.locale.iso_code | slice: 0, 2 -%}
 {%- case k -%}
+{%- when 'atc' -%}{%- case l -%}{%- when 'da' -%}Læg i kurv{%- when 'fi' -%}Lisää ostoskoriin{%- else -%}Lägg i varukorg{%- endcase -%}
 {%- when 'samebetter' -%}{%- case l -%}{%- when 'da' -%}Samme duft, bedre pris{%- when 'fi' -%}Sama tuoksu, parempi hinta{%- else -%}Samma doft Bättre pris{%- endcase -%}
 {%- when 'pop' -%}{%- case l -%}{%- when 'da' -%}Mest populær{%- when 'fi' -%}Suosituin{%- else -%}Mest Populär{%- endcase -%}
 {%- when 'ourscents' -%}{%- case l -%}{%- when 'da' -%}Vores dufte{%- when 'fi' -%}Meidän tuoksumme{%- else -%}Våra dofter{%- endcase -%}
