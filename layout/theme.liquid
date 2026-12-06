@@ -22,6 +22,15 @@
         crossorigin>
     {%- endunless -%}
 
+    {%- if request.page_type == 'index' -%}
+      {%- case request.locale.iso_code -%}
+        {%- when 'da' -%}{%- assign go_home_t = 'GoTryScent – Parfume-dupes af kendte luksusdufte | 60 dages garanti' -%}{%- assign go_home_d = 'GoTryScent laver egne parfumer inspireret af kendte designerdufte: 50 ml eau de parfum, 19–21 % parfumeolie, vegansk og uden dyreforsøg. 60 dages pengene-tilbage-garanti.' -%}
+        {%- when 'fi' -%}{%- assign go_home_t = 'GoTryScent – Hajuvesidupet tunnetuista luksustuoksuista | 60 päivän takuu' -%}{%- assign go_home_d = 'GoTryScent tekee omia hajuvesiä, jotka ovat saaneet inspiraationsa tunnetuista designertuoksuista: 50 ml eau de parfum, 19–21 % tuoksuöljyä, vegaaninen ja eläinkokeeton. 60 päivän rahat takaisin -takuu.' -%}
+        {%- else -%}{%- assign go_home_t = 'GoTryScent – Parfymdupes av kända lyxdofter | 60 dagars garanti' -%}{%- assign go_home_d = 'GoTryScent gör egna parfymer inspirerade av kända designerdofter: 50 ml eau de parfum, 19–21 % doftolja, vegan och djurförsöksfri. 60 dagars pengarna-tillbaka-garanti.' -%}
+      {%- endcase -%}
+    <title>{{ go_home_t }}</title>
+    <meta name="description" content="{{ go_home_d | escape }}">
+    {%- else -%}
     <title>
       {{ page_title }}
       {%- if current_tags %}
@@ -35,6 +44,7 @@
     {% if page_description %}
       <meta name="description" content="{{ page_description | escape }}">
     {% endif %}
+    {%- endif -%}
 
     {% render 'meta-tags' %}
 
