@@ -364,7 +364,8 @@ body {
     {% render 'schema-sitewide' %}
     <meta name="google-site-verification" content="9F6eBibt29sdz6YPzRBKKK2X9Z_o1T2N9nGn_qhKZQg" />
     {%- render 'go-merchant-policy' -%}
-  </head>
+  {%- render 'p3-gate' -%}
+</head>
 
   <body class="{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
 

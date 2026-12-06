@@ -1,0 +1,25 @@
+{%- comment -%} 3-pack line (6 Dec). TEST: FI only. {%- endcomment -%}{%- if localization.country.iso_code == 'FI' -%}
+{%- assign pk = product.metafields.custom.three_pack.value -%}{%- if pk == blank -%}{%- assign pk_h = product.handle | append: '-3-pack' -%}{%- assign pk = all_products[pk_h] -%}{%- endif -%}
+{%- if pk != blank and pk.available and pk.id != product.id -%}
+  {%- assign pk_single = product.selected_or_first_available_variant.price -%}
+  {%- for v in product.variants -%}{%- assign vt = v.option1 | default: v.title | downcase | remove: ' ' -%}{%- if vt contains '50ml' and vt.size < 7 -%}{%- assign pk_single = v.price -%}{%- break -%}{%- endif -%}{%- endfor -%}
+  {%- assign pk_save = pk_single | times: 3 | minus: pk.price -%}
+  {%- if cart.currency.iso_code == 'SEK' or cart.currency.iso_code == 'DKK' -%}{%- assign pk_save = pk_save | divided_by: 100.0 | round | times: 100 -%}{%- endif -%}
+  {%- if pk_save > 0 -%}
+  <a href="{{ pk.url }}" class="go-3pk" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 4px;padding:12px 14px;border:1.5px solid #22613A;border-radius:10px;background:#F2F8F4;color:#22613A;font-weight:700;font-size:15px;line-height:1.3;text-decoration:none">
+    <span>Eller köp 3 x 50 ml för {{ pk.price | money_without_trailing_zeros | replace: '.', ' ' }} – du sparar {{ pk_save | money_without_trailing_zeros | replace: '.', ' ' }}</span><span aria-hidden="true">→</span>
+  </a>
+  {%- endif -%}
+{%- endif -%}
+{%- assign pk1 = product.metafields.custom.single_product.value -%}
+{%- if pk1 != blank -%}
+  {%- assign pk1_price = pk1.selected_or_first_available_variant.price -%}
+  {%- for v in pk1.variants -%}{%- assign vt = v.option1 | default: v.title | downcase | remove: ' ' -%}{%- if vt contains '50ml' and vt.size < 7 -%}{%- assign pk1_price = v.price -%}{%- break -%}{%- endif -%}{%- endfor -%}
+  {%- assign pk1_three = pk1_price | times: 3 -%}{%- assign pk1_save = pk1_three | minus: product.price -%}
+  {%- if cart.currency.iso_code == 'SEK' or cart.currency.iso_code == 'DKK' -%}{%- assign pk1_save = pk1_save | divided_by: 100.0 | round | times: 100 -%}{%- endif -%}
+  {%- if pk1_save > 0 -%}
+  <div class="go-3pk-save" style="margin:10px 0 4px;padding:12px 14px;border-radius:10px;background:#F2F8F4;color:#22613A;font-size:15px;line-height:1.4">
+    <strong>Du sparar {{ pk1_save | money_without_trailing_zeros | replace: '.', ' ' }}</strong> jämfört med 3 styck (<s>{{ pk1_three | money_without_trailing_zeros | replace: '.', ' ' }}</s>). <a href="{{ pk1.url }}" style="color:#22613A;text-decoration:underline">Bara en flaska? {{ pk1_price | money_without_trailing_zeros | replace: '.', ' ' }}</a>
+  </div>
+  {%- endif -%}
+{%- endif -%}{%- endif -%}

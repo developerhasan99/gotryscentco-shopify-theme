@@ -6,8 +6,7 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */
-{
+ */{
   "sections": {
     "main": {
       "type": "main-product",
@@ -198,6 +197,12 @@
           "settings": {
             "share_label": "Share"
           }
+        },
+        "pk3_line": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'go-3pack-line' %}"
+          }
         }
       },
       "block_order": [
@@ -210,6 +215,7 @@
         "variant_picker",
         "text_fQLMC7",
         "price",
+        "pk3_line",
         "quantity_selector",
         "buy_buttons",
         "atc_bundle_builder_aLJUaV",
