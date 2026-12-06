@@ -1,0 +1,12 @@
+{%- comment -%} go-i18n: DA/FI labels for hard-coded Swedish PDP strings (store writer, 6 Dec). sv = default. {%- endcomment -%}
+{%- assign l = request.locale.iso_code | slice: 0, 2 -%}
+{%- case k -%}
+{%- when 'size' -%}{%- case l -%}{%- when 'da' -%}Vælg størrelse{%- when 'fi' -%}Valitse koko{%- else -%}Välj storlek{%- endcase -%}
+{%- when 'picked' -%}{%- case l -%}{%- when 'da' -%}valgt af 8 ud af 10 kunder{%- when 'fi' -%}8/10 asiakkaista valitsee tämän{%- else -%}vald av 8 av 10 kunder{%- endcase -%}
+{%- when 'top' -%}{%- case l -%}{%- when 'da' -%}Topnoter{%- when 'fi' -%}Lähtönuotit{%- else -%}Toppnoter{%- endcase -%}
+{%- when 'mid' -%}{%- case l -%}{%- when 'da' -%}Hjertenoter{%- when 'fi' -%}Sydännuotit{%- else -%}Mellannoter{%- endcase -%}
+{%- when 'base' -%}{%- case l -%}{%- when 'da' -%}Basenoter{%- when 'fi' -%}Pohjanuotit{%- else -%}Basnoter{%- endcase -%}
+{%- when 'fulldesc' -%}{%- case l -%}{%- when 'da' -%}Fuld beskrivelse{%- when 'fi' -%}Koko kuvaus{%- else -%}Fullständig beskrivning{%- endcase -%}
+{%- when 'clean' -%}{%- case l -%}{%- when 'da' -%}Rene ingredienser{%- when 'fi' -%}Puhtaat ainesosat{%- else -%}Rent märke{%- endcase -%}
+{%- when 'buy80' -%}{%- case l -%}{%- when 'da' -%}80 % af vores kunder køber 50 ml eller mere{%- when 'fi' -%}80 % asiakkaistamme ostaa 50 ml tai enemmän{%- else -%}80 % av våra kunder köper 50 ml eller mer{%- endcase -%}
+{%- endcase -%}

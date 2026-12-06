@@ -974,7 +974,7 @@
                         <div class="flex gap-2 items-center">
                           <img
                             src="{{ 'top-notes.png' | asset_url }}"
-                            alt="Toppnoter"
+                            alt="{%- render 'go-i18n', k: 'top' -%}"
                             width="24"
                             height="24">
                           <h3 class="font-semibold tracking-widest text-sm my-0">TOP</h3>
@@ -999,7 +999,7 @@
                         <div class="flex gap-2 items-center">
                           <img
                             src="{{ 'middle-notes.png' | asset_url }}"
-                            alt="Mellannoter"
+                            alt="{%- render 'go-i18n', k: 'mid' -%}"
                             width="24"
                             height="24">
                           <h3 class="font-semibold tracking-widest text-sm my-0">MIDDLE</h3>
@@ -1024,7 +1024,7 @@
                         <div class="flex gap-2 items-center">
                           <img
                             src="{{ 'base-notes.png' | asset_url }}"
-                            alt="Basnoter"
+                            alt="{%- render 'go-i18n', k: 'base' -%}"
                             width="24"
                             height="24">
                           <h3 class="font-semibold tracking-widest text-sm my-0">BASE</h3>

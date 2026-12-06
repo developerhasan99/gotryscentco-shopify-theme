@@ -151,7 +151,9 @@
           endif
           if option_name_down contains 'storlek' or option_name_down contains 'size' or option_name_down contains 'volym' or option_name_down contains 'pojemno' or option_name_down contains 'größe' or first_value_down contains 'ml'
             assign option_kind = 'size'
-            assign option_heading = 'Välj storlek'
+            capture option_heading
+            render 'go-i18n', k: 'size'
+            endcapture
             unless largest_first
               assign option_values = option.values | reverse
             endunless
@@ -163,7 +165,7 @@
           </h2>
           {% if option_kind == 'size' %}
             <div class="text-xs md:text-sm italic text-gray-500">
-              80 % av våra kunder köper 50 ml eller mer
+              {%- render 'go-i18n', k: 'buy80' -%}
             </div>
           {% endif %}
         </div>
@@ -219,10 +221,10 @@
   {% elsif product.variants.size > 1 %}
     <div class="flex justify-between items-center mb-3 !mt-6">
       <h2 class="m-0 text-sm md:text-base font-semibold">
-        Välj storlek:
+        {%- render 'go-i18n', k: 'size' -%}:
       </h2>
       <div class="text-xs md:text-sm italic text-gray-500">
-        80 % av våra kunder köper 50 ml eller mer
+        {%- render 'go-i18n', k: 'buy80' -%}
       </div>
     </div>
 

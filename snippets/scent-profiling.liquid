@@ -7,11 +7,11 @@
   <a
     href="#expanded-notes"
     data-scroll-to-foldable="1"
-    class="text-xs font-bold tracking-wider uppercase text-gray-900 underline underline-offset-4 decoration-2 hover:decoration-[#22613A] cursor-pointer">Fullständig beskrivning</a>
+    class="text-xs font-bold tracking-wider uppercase text-gray-900 underline underline-offset-4 decoration-2 hover:decoration-[#22613A] cursor-pointer">{%- render 'go-i18n', k: 'fulldesc' -%}</a>
   <a
     href="#clean-label-section"
     data-scroll-to-anchor="clean-label-section"
-    class="text-xs font-bold tracking-wider uppercase text-gray-900 underline underline-offset-4 decoration-2 hover:decoration-[#22613A] cursor-pointer">Rent märke</a>
+    class="text-xs font-bold tracking-wider uppercase text-gray-900 underline underline-offset-4 decoration-2 hover:decoration-[#22613A] cursor-pointer">{%- render 'go-i18n', k: 'clean' -%}</a>
 </div>
 <div class="scent-attributes flex gap-6 md:gap-12 font-['Figtree']">
   {% if product.metafields.custom.fragrance_family != blank %}

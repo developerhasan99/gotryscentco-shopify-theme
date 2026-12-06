@@ -32,13 +32,15 @@
           endif
           if option_name_down contains 'storlek' or option_name_down contains 'size' or option_name_down contains 'volym' or option_name_down contains 'pojemno' or option_name_down contains 'größe' or first_value_down contains 'ml'
             assign option_kind = 'size'
-            assign option_heading = 'Välj storlek'
+            capture option_heading
+            render 'go-i18n', k: 'size'
+            endcapture
           endif
         %}
         <div class="flex justify-between items-center mb-3 !mt-6">
           <h2 class="m-0 text-base font-semibold">{{ option_heading }}:</h2>
           {% if option_kind == 'size' %}
-            <div class="text-sm italic text-gray-500">100 ml - vald av 8 av 10 kunder</div>
+            <div class="text-sm italic text-gray-500">100 ml - {%- render 'go-i18n', k: 'picked' -%}</div>
           {% endif %}
         </div>
         <div class="grid gap-3" style="grid-template-columns: repeat({{ option.values.size }}, minmax(0, 1fr));">
@@ -83,8 +85,8 @@
   {% elsif product.variants.size > 1 and product.available %}
     {% comment %} Variant Selector {% endcomment %}
     <div class="flex justify-between items-center mb-3 !mt-6">
-      <h2 class="m-0 text-base font-semibold">Välj storlek:</h2>
-      <div class="text-sm italic text-gray-500">100 ml - vald av 8 av 10 kunder</div>
+      <h2 class="m-0 text-base font-semibold">{%- render 'go-i18n', k: 'size' -%}:</h2>
+      <div class="text-sm italic text-gray-500">100 ml - {%- render 'go-i18n', k: 'picked' -%}</div>
     </div>
 
     <div class="grid grid-cols-3 gap-3" id="variant-selector">

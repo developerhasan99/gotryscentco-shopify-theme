@@ -30,7 +30,7 @@
       <div class="flex justify-between items-center mb-3 !mt-6">
         <h2 class="m-0 text-base font-semibold">{{ option_heading }}:</h2>
         {% if option_kind == 'size' %}
-          <div class="text-sm italic text-gray-500">50 ml - vald av 8 av 10 kunder</div>
+          <div class="text-sm italic text-gray-500">50 ml - {%- render 'go-i18n', k: 'picked' -%}</div>
         {% endif %}
       </div>
       <div class="grid gap-3" style="grid-template-columns: repeat({{ option.values.size }}, minmax(0, 1fr));">
@@ -74,7 +74,7 @@
   {% comment %} Variant Selector {% endcomment %}
   <div class="flex justify-between items-center mb-3 !mt-6">
     <h2 class="m-0 text-base font-semibold">Välj Storlek:</h2>
-    <div class="text-sm italic text-gray-500">50 ml - vald av 8 av 10 kunder</div>
+    <div class="text-sm italic text-gray-500">50 ml - {%- render 'go-i18n', k: 'picked' -%}</div>
   </div>
 
   <div
