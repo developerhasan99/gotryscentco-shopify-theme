@@ -415,7 +415,7 @@
                     <div
                       class="text-[11px] text-gray-500 line-clamp-1"
                       x-show="slot.inspiration_name"
-                      x-text="'Inspirerad av ' + slot.inspiration_name">
+                      x-text="'{% render 'go-i18n', k: 'insp' %} ' + slot.inspiration_name">
                     </div>
 
                     <div

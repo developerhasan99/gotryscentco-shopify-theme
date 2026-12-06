@@ -10,4 +10,9 @@
 {%- when 'clean' -%}{%- case l -%}{%- when 'da' -%}Rene ingredienser{%- when 'fi' -%}Puhtaat ainesosat{%- else -%}Rent märke{%- endcase -%}
 {%- when 'buy80' -%}{%- case l -%}{%- when 'da' -%}80 % af vores kunder køber 50 ml eller mere{%- when 'fi' -%}80 % asiakkaistamme ostaa 50 ml tai enemmän{%- else -%}80 % av våra kunder köper 50 ml eller mer{%- endcase -%}
 {%- when 'more' -%}{%- case l -%}{%- when 'da' -%}Flere dufte i samme stil{%- when 'fi' -%}Lisää samantyylisiä tuoksuja{%- else -%}Fler dofter i samma stil{%- endcase -%}
+{%- when 'insp' -%}{%- case l -%}{%- when 'da' -%}Inspireret af{%- when 'fi' -%}Inspiraationa{%- else -%}Inspirerad av{%- endcase -%}
+{%- when 'reviews' -%}{%- case l -%}{%- when 'da' -%}anmeldelser{%- when 'fi' -%}arvostelua{%- else -%}omdömen{%- endcase -%}
+{%- when 'b1' -%}{%- if d == '21 % parfymolja för upp till 12 timmars doft' -%}{%- case l -%}{%- when 'da' -%}21 % parfumeolie – duften holder op til 12 timer{%- when 'fi' -%}21 % hajuöljyä – tuoksu kestää jopa 12 tuntia{%- else -%}{{ d }}{%- endcase -%}{%- else -%}{{ d }}{%- endif -%}
+{%- when 'b2' -%}{%- if d == '95 % doftlikhet. Samma oljor från Grasse' -%}{%- case l -%}{%- when 'da' -%}95 % duftlighed. Samme olier fra Grasse{%- when 'fi' -%}95 % tuoksun samankaltaisuus. Samat öljyt Grassesta{%- else -%}{{ d }}{%- endcase -%}{%- else -%}{{ d }}{%- endif -%}
+{%- when 'b3' -%}{%- if d == 'Utan ftalater och parabener' -%}{%- case l -%}{%- when 'da' -%}Uden ftalater og parabener{%- when 'fi' -%}Ilman ftalaatteja ja parabeeneja{%- else -%}{{ d }}{%- endcase -%}{%- else -%}{{ d }}{%- endif -%}
 {%- endcase -%}

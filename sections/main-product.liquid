@@ -94,7 +94,7 @@
                   <div class="flex items-center gap-2 mb-3" {{ block.shopify_attributes }}>
                     <img style="filter: blur(3px);" class="object-contain object-center" src="{{ product.metafields.custom.inspiration.value.image |  image_url: width: 90, height: 90 }}" alt="{{ product.metafields.custom.inspiration.value.image.alt | escape }}" width="35" height="35">
                     <div>
-                      <p class="text-xs my-0">Inspirerad av:</p>
+                      <p class="text-xs my-0">{% render 'go-i18n', k: 'insp' %}:</p>
                       <h4 class="text-sm font-semibold my-0 line-clamp-1 inspiration_heading">{{ product.metafields.custom.inspiration.value.name }}</h4>
                     </div>
                   </div>
@@ -268,21 +268,21 @@
     {%- if block.settings.benefit_1 != blank -%}
       <li class="flex items-center gap-2.5 min-h-[22px] m-0 p-0 text-[15px] leading-5 font-semibold text-gray-900">
         {{ check_icon }}
-        <span>{{ block.settings.benefit_1 }}</span>
+        <span>{% render 'go-i18n', k: 'b1', d: block.settings.benefit_1 %}</span>
       </li>
     {%- endif -%}
 
     {%- if block.settings.benefit_2 != blank -%}
       <li class="flex items-center gap-2.5 min-h-[22px] m-0 p-0 text-[15px] leading-5 font-semibold text-gray-900">
         {{ check_icon }}
-        <span>{{ block.settings.benefit_2 }}</span>
+        <span>{% render 'go-i18n', k: 'b2', d: block.settings.benefit_2 %}</span>
       </li>
     {%- endif -%}
 
     {%- if block.settings.benefit_3 != blank -%}
       <li class="flex items-center gap-2.5 min-h-[22px] m-0 p-0 text-[15px] leading-5 font-semibold text-gray-900">
         {{ check_icon }}
-        <span>{{ block.settings.benefit_3 }}</span>
+        <span>{% render 'go-i18n', k: 'b3', d: block.settings.benefit_3 %}</span>
       </li>
     {%- endif -%}
 
@@ -423,7 +423,7 @@
                   <h1 class="font-[700] text-xl md:text-3xl {% unless product.tags contains '3-pack parfym' or product.template_suffix == 'custom-bundle' %}capitalize {% endunless %}!tracking-normal {% if product.tags contains 'bestseller' or product.tags contains 'onsale' %}pt-8{% endif %}">
                       {{ product.title }}
                   </h1>
-{%- comment -%}B-010 6 Dec: visible rating badge, same source as Product JSON-LD (reviews.rating / rating_count); shows only when count > 0{%- endcomment -%}{%- assign mgx_rc = product.metafields.reviews.rating_count.value | plus: 0 -%}{%- if mgx_rc > 0 and product.metafields.reviews.rating.value != blank -%}{%- assign mgx_rv = product.metafields.reviews.rating.value.rating | plus: 0 -%}{%- assign mgx_rp = mgx_rv | times: 20.0 | round: 1 -%}<div class="mgx-rbadge" style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:14px;line-height:1.3"><span aria-hidden="true" style="position:relative;display:inline-block;width:80px;height:16px;flex:0 0 80px"><img src="{{ 'rating-stars.svg' | asset_url }}" alt="" width="80" height="16" style="display:block;opacity:.25;filter:grayscale(1)"><span style="position:absolute;left:0;top:0;height:16px;overflow:hidden;width:{{ mgx_rp }}%"><img src="{{ 'rating-stars.svg' | asset_url }}" alt="" width="80" height="16" style="display:block;max-width:none;width:80px;height:16px"></span></span><span>{{ mgx_rv | round: 1 }} ({{ mgx_rc }} omdömen)</span></div>{%- endif -%}
+{%- comment -%}B-010 6 Dec: visible rating badge, same source as Product JSON-LD (reviews.rating / rating_count); shows only when count > 0{%- endcomment -%}{%- assign mgx_rc = product.metafields.reviews.rating_count.value | plus: 0 -%}{%- if mgx_rc > 0 and product.metafields.reviews.rating.value != blank -%}{%- assign mgx_rv = product.metafields.reviews.rating.value.rating | plus: 0 -%}{%- assign mgx_rp = mgx_rv | times: 20.0 | round: 1 -%}<div class="mgx-rbadge" style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:14px;line-height:1.3"><span aria-hidden="true" style="position:relative;display:inline-block;width:80px;height:16px;flex:0 0 80px"><img src="{{ 'rating-stars.svg' | asset_url }}" alt="" width="80" height="16" style="display:block;opacity:.25;filter:grayscale(1)"><span style="position:absolute;left:0;top:0;height:16px;overflow:hidden;width:{{ mgx_rp }}%"><img src="{{ 'rating-stars.svg' | asset_url }}" alt="" width="80" height="16" style="display:block;max-width:none;width:80px;height:16px"></span></span><span>{{ mgx_rv | round: 1 }} ({{ mgx_rc }} {% render 'go-i18n', k: 'reviews' %})</span></div>{%- endif -%}
                 </div>
 
               {%- when 'price' -%}
