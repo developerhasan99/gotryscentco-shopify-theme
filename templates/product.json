@@ -958,10 +958,15 @@
     "floating-atc": {
       "type": "floating-atc",
       "settings": {}
+    },
+    "go_description": {
+      "type": "go-description",
+      "settings": {}
     }
   },
   "order": [
     "main",
+    "go_description",
     "you_may_like_YAVKzE",
     "feature_highlights_QPVALL",
     "scent_breakdown_rG4H3T",
