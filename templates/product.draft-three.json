@@ -601,10 +601,15 @@
     "floating-atc": {
       "type": "floating-atc",
       "settings": {}
+    },
+    "go_description": {
+      "type": "go-description",
+      "settings": {}
     }
   },
   "order": [
     "main",
+    "go_description",
     "similar_scents_4hEe6r",
     "scent_breakdown_rG4H3T",
     "massive_review_jpzJnz",
