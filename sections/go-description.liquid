@@ -23,6 +23,7 @@
   {%- assign msr = routes.root_url -%}{%- if msr == '/' -%}{%- assign msr = '' -%}{%- endif -%}
   <div class="go-more page-width" style="max-width:820px;margin:24px auto 32px;padding:0 16px"><p style="font-size:15px;line-height:1.6;margin:0">{% render 'go-i18n', k: 'more' %}: {% for x in msx %}<a href="{{ msr }}{{ x[0] }}">{{ x[1] | escape }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}.</p></div>
 {%- endif -%}
+{%- render 'go-yt-short' -%}
 {% schema %}
 {"name":"GO description","settings":[],"presets":[{"name":"GO description"}]}
 {% endschema %}
