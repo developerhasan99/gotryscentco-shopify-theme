@@ -8,14 +8,15 @@
 {%- endcomment -%}
 
 {%- assign crumbs = "" -%}
+{%- case request.locale.iso_code -%}{%- when 'da' -%}{%- assign home_name = 'Forside' -%}{%- when 'fi' -%}{%- assign home_name = 'Etusivu' -%}{%- else -%}{%- assign home_name = 'Hem' -%}{%- endcase -%}
 {%- assign pos = 1 -%}
 
 {%- capture breadcrumb_items -%}
   {
     "@type": "ListItem",
     "position": {{ pos }},
-    "name": "Home",
-    "item": {{ shop.url | json }}
+    "name": {{ home_name | json }},
+    "item": {{ request.origin | append: routes.root_url | json }}
   }
 {%- endcapture -%}
 

@@ -10,6 +10,8 @@
   "@type": "CollectionPage",
   "@id": "{{ shop.url }}{{ collection.url }}#collection",
   "name": {{ collection.title | json }},
+  "inLanguage": {{ request.locale.iso_code | json }},
+  "isPartOf": { "@id": "{{ shop.url }}/#website" },
   "url": {{ shop.url | append: collection.url | json }},
   "mainEntity": {
     "@type": "ItemList",
