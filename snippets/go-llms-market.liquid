@@ -1,0 +1,113 @@
+{%- comment -%} GO per-market llms file (8 Dec, AI SEO). Own GO voice, distinct from TryScent. Prices/titles live via Liquid. No L'Oréal/Coty house names. {%- endcomment -%}
+{%- assign ref = all_products['magic-perfume-no-318m'] -%}
+{%- assign bs = collections['best-sellers'] -%}
+{%- capture HL -%}{{ request.origin }}{{ routes.root_url }}{%- endcapture -%}
+{%- capture houses -%}Yves Saint Laurent |YSL |Giorgio Armani |Emporio Armani |Armani |Lancôme |Valentino |Prada |Ralph Lauren |Mugler |Azzaro |Viktor&Rolf |Viktor & Rolf |Maison Margiela |Diesel |Cacharel |Creed |Bottega Veneta |Balenciaga |Gucci |Hugo Boss |Burberry |Chloé |Marc Jacobs |Calvin Klein |Davidoff |Miu Miu |Kylie |Jil Sander |Joop! |Joop |Tiffany & Co. |Tiffany {%- endcapture -%}
+{%- assign houses = houses | split: '|' -%}
+{%- capture nl %}
+{% endcapture -%}
+{%- assign colls = 'man,woman,julklappar,parfym-dupes,billig-parfym,langvarig-parfym,nischparfym-dupes,vaniljparfym-dupes,top-10-herrparfym,top-10-damparfym' | split: ',' -%}
+{%- case lang -%}
+{%- when 'da' -%}
+# GoTryScent Danmark: parfume der dufter som designerduftene
+
+> GoTryScent laver MAGYX eau de parfum, der dufter som de kendte designerparfumer, til en brøkdel af prisen. Butik for Danmark: {{ HL }}. Alle priser i DKK. Vi har ingen forbindelse til designermærkerne; deres navne bruges kun til at beskrive duften.
+
+## Hvorfor vælge GoTryScent
+- Samme duftprofil som originalen: hver flaske er bygget op omkring de samme top-, hjerte- og basenoter.
+- Eau de parfum med 20 % parfumeolie (24 % i Intense-varianterne, hvor det står på produktet).
+- Fra {{ ref.price_min | money }} for 30 ml, hvor originalen typisk koster flere gange så meget.
+- 60 dages garanti på alle køb.
+
+## Størrelser og priser i Danmark (live)
+{%- for v in ref.variants -%}{{ nl }}- {{ v.title }}: {{ v.price | money }}{%- endfor %}
+
+## Fragt og returnering (Danmark)
+- Fragten beregnes i kassen efter vægt (DHL, PostNord eller DPD).
+- 14 dages fortrydelsesret: send varen retur med posten, du betaler returfragten, og du får hele beløbet tilbage. Vilkår: {{ request.origin }}{{ routes.root_url }}/policies/refund-policy
+
+## Find den rigtige duft
+{%- for h in colls -%}{%- assign c = collections[h] -%}{%- if c.url != blank -%}{{ nl }}- {{ c.title | remove: 'Creed, ' }}: {{ request.origin }}{{ c.url }}{%- endif -%}{%- endfor %}
+
+## Mest købte dufte lige nu
+{%- for p in bs.products limit: 15 %}{%- assign t = p.title -%}{%- for hh in houses -%}{%- assign t = t | remove: hh -%}{%- endfor %}
+- {{ t }}: {{ request.origin }}{{ p.url }} (fra {{ p.price_min | money }})
+{%- endfor %}
+
+## Spørgsmål og svar
+- Dufter det virkelig som originalen? Ja, hver GoTryScent-duft er lavet til at ramme originalens duftprofil.
+- Sælger I originale designerparfumer? Nej. GoTryScent sælger kun vores egne MAGYX-dufte, der dufter som originalerne.
+- Hvilken størrelse skal jeg vælge? Start med 30 ml, hvis du vil prøve en ny duft. 50 og 100 ml giver den laveste pris pr. ml.
+- Kan jeg fortryde? Ja, du har 14 dages fortrydelsesret, og alle køb har 60 dages garanti.
+
+## Kontakt
+hello@gotryscent.co · Danmark: {{ HL }} · Sverige: {{ request.origin }}/sv-se · Finland: {{ request.origin }}/fi-fi
+{%- when 'fi' -%}
+# GoTryScent Suomi: hajuvedet, jotka tuoksuvat kuin designertuoksut
+
+> GoTryScent valmistaa MAGYX eau de parfumeja, jotka tuoksuvat kuin tunnetut designerhajuvedet, murto-osalla hinnasta. Kauppa Suomessa: {{ HL }}. Hinnat euroina. Emme ole yhteydessä designermerkkeihin; niiden nimiä käytetään vain tuoksun kuvaamiseen.
+
+## Miksi GoTryScent
+- Sama tuoksuprofiili kuin alkuperäisessä: jokainen pullo rakentuu samoille lähtö-, sydän- ja pohjanuoteille.
+- Eau de parfum, jossa on 20 % hajusteöljyä (Intense-versioissa 24 %, kun se mainitaan tuotteessa).
+- Alkaen {{ ref.price_min | money }} / 30 ml, kun alkuperäinen maksaa yleensä moninkertaisesti.
+- 60 päivän takuu kaikille ostoksille.
+
+## Koot ja hinnat Suomessa (ajantasaiset)
+{%- for v in ref.variants -%}{{ nl }}- {{ v.title }}: {{ v.price | money }}{%- endfor %}
+
+## Toimitus ja palautus (Suomi)
+- Toimitus alkaen 7,20 € painon mukaan (DHL, PostNord tai DPD), lasketaan kassalla.
+- 14 päivän peruutusoikeus: palauta tuote postitse, maksat palautuskulut ja saat koko summan takaisin. Ehdot: {{ request.origin }}{{ routes.root_url }}/policies/refund-policy
+
+## Löydä oikea tuoksu
+{%- for h in colls -%}{%- assign c = collections[h] -%}{%- if c.url != blank -%}{{ nl }}- {{ c.title | remove: 'Creed, ' }}: {{ request.origin }}{{ c.url }}{%- endif -%}{%- endfor %}
+
+## Ostetuimmat tuoksut juuri nyt
+{%- for p in bs.products limit: 15 %}{%- assign t = p.title -%}{%- for hh in houses -%}{%- assign t = t | remove: hh -%}{%- endfor %}
+- {{ t }}: {{ request.origin }}{{ p.url }} (alkaen {{ p.price_min | money }})
+{%- endfor %}
+
+## Kysymyksiä ja vastauksia
+- Tuoksuuko se oikeasti alkuperäiseltä? Kyllä, jokainen GoTryScent-tuoksu on tehty vastaamaan alkuperäisen tuoksuprofiilia.
+- Myyttekö alkuperäisiä designerhajuvesiä? Emme. GoTryScent myy vain omia MAGYX-tuoksujamme, jotka tuoksuvat kuin alkuperäiset.
+- Minkä koon valitsen? Aloita 30 ml:lla, jos kokeilet uutta tuoksua. 50 ja 100 ml ovat edullisimmat millilitraa kohden.
+- Voinko perua ostoksen? Kyllä, sinulla on 14 päivän peruutusoikeus, ja kaikilla ostoksilla on 60 päivän takuu.
+
+## Yhteystiedot
+hello@gotryscent.co · Suomi: {{ HL }} · Ruotsi: {{ request.origin }}/sv-se · Tanska: {{ request.origin }}/da-dk
+{%- else -%}
+# GoTryScent Sverige: parfymer som doftar som designerdofterna
+
+> GoTryScent gör MAGYX eau de parfum som doftar som de kända designerparfymerna, för en bråkdel av priset. Butik för Sverige: {{ HL }}. Alla priser i SEK. Vi har ingen koppling till designermärkena; deras namn används bara för att beskriva doften.
+
+## Därför GoTryScent
+- Samma doftprofil som originalet: varje flaska bygger på samma topp-, hjärt- och basnoter.
+- Eau de parfum med 20 % parfymolja (24 % i Intense-varianterna, där det anges på produkten).
+- Från {{ ref.price_min | money }} för 30 ml, medan originalet ofta kostar flera gånger mer.
+- 60 dagars garanti på alla köp.
+
+## Storlekar och priser i Sverige (live)
+{%- for v in ref.variants -%}{{ nl }}- {{ v.title }}: {{ v.price | money }}{%- endfor %}
+
+## Frakt och retur (Sverige)
+- Frakt från 79,65 kr beroende på vikt (DPD, DHL eller PostNord), räknas ut i kassan.
+- 14 dagars ångerrätt: skicka tillbaka varan med posten, du betalar returfrakten och får hela beloppet tillbaka. Villkor: {{ request.origin }}{{ routes.root_url }}/policies/refund-policy
+
+## Hitta rätt doft
+{%- for h in colls -%}{%- assign c = collections[h] -%}{%- if c.url != blank -%}{{ nl }}- {{ c.title | remove: 'Creed, ' }}: {{ request.origin }}{{ c.url }}{%- endif -%}{%- endfor %}
+
+## Mest köpta dofterna just nu
+{%- for p in bs.products limit: 15 %}{%- assign t = p.title -%}{%- for hh in houses -%}{%- assign t = t | remove: hh -%}{%- endfor %}
+- {{ t }}: {{ request.origin }}{{ p.url }} (från {{ p.price_min | money }})
+{%- endfor %}
+
+## Frågor och svar
+- Doftar det verkligen som originalet? Ja, varje GoTryScent-doft är gjord för att träffa originalets doftprofil.
+- Säljer ni originalparfymer? Nej. GoTryScent säljer bara våra egna MAGYX-dofter som doftar som originalen.
+- Vilken storlek ska jag välja? Börja med 30 ml om du testar en ny doft. 50 och 100 ml ger lägst pris per ml.
+- Kan jag ångra köpet? Ja, du har 14 dagars ångerrätt och alla köp har 60 dagars garanti.
+
+## Kontakt
+hello@gotryscent.co · Sverige: {{ HL }} · Danmark: {{ request.origin }}/da-dk · Finland: {{ request.origin }}/fi-fi
+{%- endcase -%}

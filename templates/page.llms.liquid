@@ -1,0 +1,8 @@
+{%- layout none -%}{%- liquid
+  assign lang = 'sv'
+  if page.handle contains 'llms-da'
+    assign lang = 'da'
+  elsif page.handle contains 'llms-fi'
+    assign lang = 'fi'
+  endif
+-%}{%- render 'go-llms-market', lang: lang -%}
