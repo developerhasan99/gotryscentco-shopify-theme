@@ -1,2 +1,6 @@
 {%- comment -%} AI SEO GO-2 (8 Dec): adds itemCondition + return policy to the structured_data Offer nodes (same @id). Return policy node lives in go-merchant-policy. {%- endcomment -%}
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{%- for v in product.variants -%}{"@type":"Offer","@id":{{ v.url | append: '#offer' | json }},"itemCondition":"https://schema.org/NewCondition","hasMerchantReturnPolicy":{"@id":"{{ request.origin }}/#returnpolicy"},"seller":{"@id":"{{ shop.url }}/#organization"}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}</script>
+{%- comment -%} AB-14 (9 Dec): isSimilarTo on the ProductGroup (same @id), restating only the visible "Doftar som <scent>" product title. {%- endcomment -%}
+{%- assign gsim = '' -%}
+{%- assign gpre = "Doftar som |Dufter som |Tuoksuu kuin " | split: '|' -%}{%- for gp in gpre -%}{%- if gsim == blank and product.title contains gp -%}{%- assign gsim = product.title | split: gp | last | split: ' – No.' | first | split: ' - No.' | first | strip -%}{%- endif -%}{%- endfor -%}
+{%- if gsim != blank -%}<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProductGroup","@id":{{ product.url | append: '#product' | json }},"isSimilarTo":{"@type":"Product","name":{{ gsim | json }}}}</script>{%- endif -%}
