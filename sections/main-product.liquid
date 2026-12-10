@@ -309,7 +309,7 @@
                       width="40"
                       height="40" />
                     <div class="text-slate-900">
-                      <strong class="font-semibold">{{ block.settings.title }}</strong>
+                      <strong class="font-semibold">{%- case request.locale.iso_code -%}{%- when 'da' -%}Prøv i 60 dage, risikofrit.{%- when 'fi' -%}Kokeile 60 päivää riskittä.{%- else -%}{{ block.settings.title }}{%- endcase -%}</strong>
                       <span class="block">{{ block.settings.text }}</span>
                     </div>
                   </div>

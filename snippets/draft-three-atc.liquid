@@ -406,8 +406,8 @@
       width="40"
       height="40" />
     <div class="text-slate-900">
-      <strong class="font-semibold">Prova i 60 dagar, riskfritt.</strong>
-      <span class="block">Om du inte är helt nöjd, ger vi dig full återbetalning!</span>
+      <strong class="font-semibold">{%- case request.locale.iso_code -%}{%- when 'da' -%}Prøv i 60 dage, risikofrit.{%- when 'fi' -%}Kokeile 60 päivää riskittä.{%- else -%}Prova i 60 dagar, riskfritt.{%- endcase -%}</strong>
+      <span class="block">{%- case request.locale.iso_code -%}{%- when 'da' -%}Hvis du ikke er helt tilfreds, får du pengene tilbage.{%- when 'fi' -%}Jos et ole täysin tyytyväinen, saat rahasi takaisin.{%- else -%}Om du inte är helt nöjd, ger vi dig full återbetalning!{%- endcase -%}</span>
     </div>
   </div>
 </div>
