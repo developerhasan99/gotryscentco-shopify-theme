@@ -13,7 +13,7 @@
         <div class="accordion__content rte" id="ProductAccordion-collapsible_tab_XYmgtQ-template--20437930934342__main">
             <div class="scent-notes-panel font-['Figtree'] text-gray-800">
                 <div class="mb-5">
-                    <p class="text-xs text-gray-500 mb-3 m-0">Huvudnoter:</p>
+                    <p class="text-xs text-gray-500 mb-3 m-0">{%- case request.locale.iso_code -%}{%- when 'da' -%}Hovednoter:{%- when 'fi' -%}Päänuotit:{%- else -%}Huvudnoter:{%- endcase -%}</p>
                     <div class="flex flex-wrap gap-6">
                         {% for note in product.metafields.custom.main_notes.value %}
                             <figure class="m-0 flex flex-col items-center text-center">
@@ -87,7 +87,7 @@
                     Vegansk
                     </span>
                     <span class="inline-flex items-center whitespace-nowrap px-3 py-1.5 rounded-full bg-white border border-solid border-gray-200 text-xs text-gray-800">
-                    Djurförsöksfri
+                    {%- case request.locale.iso_code -%}{%- when 'da' -%}Uden dyreforsøg{%- when 'fi' -%}Eläinkokeeton{%- else -%}Djurförsöksfri{%- endcase -%}
                     <svg class="w-4 h-4 ml-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
                         <circle cx="12" cy="13" r="5"></circle>
                         <ellipse cx="8" cy="7" rx="1.6" ry="2.4"></ellipse>

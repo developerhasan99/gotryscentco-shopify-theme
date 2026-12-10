@@ -355,6 +355,10 @@
                       </h3>
                       {% assign tsr_bundle_size = block.settings.product.metafields.custom.choose_your_fragrances_options.value | default: 0 | plus: 0 %}
 
+              {%- comment -%} GO-LC1 (10 Dec): show the per-bottle line only when it really is cheaper than the bottle on this page. {%- endcomment -%}
+              {%- if tsr_bundle_size > 0 -%}{%- assign tsr_pb = block.settings.product.price | divided_by: tsr_bundle_size -%}{%- else -%}{%- assign tsr_pb = block.settings.product.price -%}{%- endif -%}
+              {%- assign tsr_cur = product.selected_or_first_available_variant.price -%}
+              {%- if tsr_pb < tsr_cur %}
               <p class="m-0 tracking-normal text-slate-600 text-sm md:text-base">
                {{ 'bundle.tsr_offer_price_prefix' | t }}
                <strong class="text-slate-900">
@@ -364,7 +368,7 @@
          {{ block.settings.product.price | money }}
     {% endif %}
      </strong>
-  {{ 'bundle.tsr_offer_price_suffix' | t }}</p>
+  {{ 'bundle.tsr_offer_price_suffix' | t }}</p>{% endif -%}
                     </div>
                   </a>
                 {% endif %}
@@ -414,16 +418,14 @@
                         </span>
                       {% endif %}
                       {% if product.tags contains 'bestseller' %}
-                        <span class="inline-block bg-[#22613A] text-white text-sm font-bold px-3 py-1 mr-2">
-                          Best Seller
-                        </span>
+                        <span class="inline-block bg-[#22613A] text-white text-sm font-bold px-3 py-1 mr-2">{%- case request.locale.iso_code -%}{%- when 'da' -%}Bestseller{%- when 'fi' -%}Myydyin{%- else -%}Bästsäljare{%- endcase -%}                        </span>
                       {% endif %}
                     </div>
                   {%- endif -%}  
                   <h1 class="font-[700] text-xl md:text-3xl {% unless product.tags contains '3-pack parfym' or product.template_suffix == 'custom-bundle' %}capitalize {% endunless %}!tracking-normal {% if product.tags contains 'bestseller' or product.tags contains 'onsale' %}pt-8{% endif %}">
                       {{ product.title }}
                   </h1>
-{%- comment -%}B-010 6 Dec: visible rating badge, same source as Product JSON-LD (reviews.rating / rating_count); shows only when count > 0{%- endcomment -%}{%- assign mgx_rc = product.metafields.reviews.rating_count.value | plus: 0 -%}{%- if mgx_rc > 0 and product.metafields.reviews.rating.value != blank -%}{%- assign mgx_rv = product.metafields.reviews.rating.value.rating | plus: 0 -%}{%- assign mgx_rp = mgx_rv | times: 20.0 | round: 1 -%}<div class="mgx-rbadge" style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:14px;line-height:1.3"><span aria-hidden="true" style="position:relative;display:inline-block;width:80px;height:16px;flex:0 0 80px"><img src="{{ 'rating-stars.svg' | asset_url }}" alt="" width="80" height="16" style="display:block;opacity:.25;filter:grayscale(1)"><span style="position:absolute;left:0;top:0;height:16px;overflow:hidden;width:{{ mgx_rp }}%"><img src="{{ 'rating-stars.svg' | asset_url }}" alt="" width="80" height="16" style="display:block;max-width:none;width:80px;height:16px"></span></span><span>{{ mgx_rv | round: 1 }} ({{ mgx_rc }} {% render 'go-i18n', k: 'reviews' %})</span></div>{%- endif -%}
+{%- comment -%}B-010 6 Dec: visible rating badge, same source as Product JSON-LD (reviews.rating / rating_count); shows only when count > 0{%- endcomment -%}{%- assign mgx_rc = product.metafields.reviews.rating_count.value | plus: 0 -%}{%- if mgx_rc > 0 and product.metafields.reviews.rating.value != blank -%}{%- assign mgx_rv = product.metafields.reviews.rating.value.rating | plus: 0 -%}{%- assign mgx_rp = mgx_rv | times: 20.0 | round: 1 -%}<div class="mgx-rbadge" style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:14px;line-height:1.3"><span aria-hidden="true" style="position:relative;display:inline-block;width:80px;height:16px;flex:0 0 80px"><img src="{{ 'rating-stars.svg' | asset_url }}" alt="" width="80" height="16" style="display:block;opacity:.25;filter:grayscale(1)"><span style="position:absolute;left:0;top:0;height:16px;overflow:hidden;width:{{ mgx_rp }}%"><img src="{{ 'rating-stars.svg' | asset_url }}" alt="" width="80" height="16" style="display:block;max-width:none;width:80px;height:16px"></span></span><span>{{ mgx_rv | round: 1 | append: '' | replace: '.', ',' }} ({{ mgx_rc }} {% render 'go-i18n', k: 'reviews' %})</span></div>{%- endif -%}
                 </div>
 
               {%- when 'price' -%}

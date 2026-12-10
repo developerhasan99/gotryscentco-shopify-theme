@@ -294,7 +294,7 @@
           "settings": {
             "perk_image": "shopify://shop_images/icons_quality.webp",
             "perk_title": "Fransk kvalitetsstandard",
-            "perk_content": "Crafted with the same attention to detail as designer brands."
+            "perk_content": "Tillverkade med samma omsorg om detaljerna som designermärkena."
           }
         },
         "perks_XkcknA": {
@@ -399,7 +399,7 @@
         "stack_MD4Nma": {
           "type": "stack",
           "settings": {
-            "stack_heading": "Djurförsöksfri formula",
+            "stack_heading": "Djurförsöksfri formel",
             "stack_subheading": "Rena ingredienser, säkra för huden"
           }
         },

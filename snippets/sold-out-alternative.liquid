@@ -112,8 +112,8 @@
           , data-type: 'add-to-cart-form' -%}
           {%- if alt.variants.size > 1 -%}
             <div class="flex justify-between items-center mb-3 !mt-6">
-              <h2 class="m-0 text-base font-semibold">Välj Storlek:</h2>
-              <div class="text-sm italic text-gray-500">100 ml - {%- render 'go-i18n', k: 'picked' -%}</div>
+              <h2 class="m-0 text-base font-semibold">{%- case request.locale.iso_code -%}{%- when 'da' -%}Vælg størrelse:{%- when 'fi' -%}Valitse koko:{%- else -%}Välj storlek:{%- endcase -%}</h2>
+              <div class="text-sm italic text-gray-500">100 ml – {% render 'go-i18n', k: 'picked' -%}</div>
             </div>
             <div class="flex flex-row-reverse gap-3 mb-3" role="radiogroup">
               {%- for v in alt.variants -%}
@@ -131,7 +131,7 @@
                       <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#c8202f] px-2 py-0.5 whitespace-nowrap">{% render 'go-i18n', k: 'pop' %}</span>
                     {% endif %}
                     {% if v.title contains '100' %}
-                      <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#22613a] px-2 py-0.5 whitespace-nowrap">Bäst värde</span>
+                      <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#22613a] px-2 py-0.5 whitespace-nowrap">{%- case request.locale.iso_code -%}{%- when 'da' -%}Bedste værdi{%- when 'fi' -%}Edullisin{%- else -%}Bäst värde{%- endcase -%}</span>
                     {% endif %}
                   </label>
                 {%- endif -%}

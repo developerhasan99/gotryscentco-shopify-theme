@@ -57,11 +57,11 @@
                   <div class="flex items-center gap-1 text-xs text-[#297af4] font-medium">
                     <img
                       src="{{ 'verified-badge.svg' | asset_url }}"
-                      alt="Verified Buyer"
+                      alt="{%- case request.locale.iso_code -%}{%- when 'da' -%}Verificeret køber{%- when 'fi' -%}Vahvistettu ostaja{%- else -%}Verifierad köpare{%- endcase -%}"
                       width="16"
                       height="16"
                       loading="lazy">
-                    Verified Buyer
+                    {%- case request.locale.iso_code -%}{%- when 'da' -%}Verificeret køber{%- when 'fi' -%}Vahvistettu ostaja{%- else -%}Verifierad köpare{%- endcase -%}
                   </div>
                 {% endif %}
               </div>

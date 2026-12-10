@@ -40,7 +40,7 @@
         <div class="flex justify-between items-center mb-3 !mt-6">
           <h2 class="m-0 text-base font-semibold">{{ option_heading }}:</h2>
           {% if option_kind == 'size' %}
-            <div class="text-sm italic text-gray-500">100 ml - {%- render 'go-i18n', k: 'picked' -%}</div>
+            <div class="text-sm italic text-gray-500">100 ml – {% render 'go-i18n', k: 'picked' -%}</div>
           {% endif %}
         </div>
         <div class="grid gap-3" style="grid-template-columns: repeat({{ option.values.size }}, minmax(0, 1fr));">
@@ -74,7 +74,7 @@
                   <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#c8202f] px-2 py-0.5 whitespace-nowrap">{% render 'go-i18n', k: 'pop' %}</span>
                 {% endif %}
                 {% if value contains '100' %}
-                  <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#22613a] px-2 py-0.5 whitespace-nowrap">Bäst värde</span>
+                  <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#22613a] px-2 py-0.5 whitespace-nowrap">{%- case request.locale.iso_code -%}{%- when 'da' -%}Bedste værdi{%- when 'fi' -%}Edullisin{%- else -%}Bäst värde{%- endcase -%}</span>
                 {% endif %}
               {% endif %}
             </button>
@@ -86,7 +86,7 @@
     {% comment %} Variant Selector {% endcomment %}
     <div class="flex justify-between items-center mb-3 !mt-6">
       <h2 class="m-0 text-base font-semibold">{%- render 'go-i18n', k: 'size' -%}:</h2>
-      <div class="text-sm italic text-gray-500">100 ml - {%- render 'go-i18n', k: 'picked' -%}</div>
+      <div class="text-sm italic text-gray-500">100 ml – {% render 'go-i18n', k: 'picked' -%}</div>
     </div>
 
     <div class="grid grid-cols-3 gap-3" id="variant-selector">
@@ -119,7 +119,7 @@
             <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#c8202f] px-2 py-0.5 whitespace-nowrap">{% render 'go-i18n', k: 'pop' %}</span>
           {% endif %}
           {% if variant.title contains '100' %}
-            <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#22613a] px-2 py-0.5 whitespace-nowrap">Bäst värde</span>
+            <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#22613a] px-2 py-0.5 whitespace-nowrap">{%- case request.locale.iso_code -%}{%- when 'da' -%}Bedste værdi{%- when 'fi' -%}Edullisin{%- else -%}Bäst värde{%- endcase -%}</span>
           {% endif %}
           {% if variant_ml > 0 %}
             <div class="text-xs text-gray-500 price-per-ml">{{ price_per_ml | money }} / ml</div>

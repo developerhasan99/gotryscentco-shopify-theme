@@ -209,7 +209,7 @@
                 {% endif %}
                 {% if value contains '100' %}
                   <span class="text-[10px] italic text-white rounded absolute -top-[10px] left-1/2 [transform:translateX(-50%)] bg-[#22613a] px-2 py-0.5 whitespace-nowrap">
-                    Bäst värde
+                    {%- case request.locale.iso_code -%}{%- when 'da' -%}Bedste værdi{%- when 'fi' -%}Edullisin{%- else -%}Bäst värde{%- endcase -%}
                   </span>
                 {% endif %}
               {% endif %}
@@ -278,7 +278,7 @@
 
           {% if variant.title contains '100' %}
             <span class="text-[10px] italic text-white rounded absolute -top-[10px] left-1/2 [transform:translateX(-50%)] bg-[#22613a] px-2 py-0.5 whitespace-nowrap">
-              Bäst värde
+              {%- case request.locale.iso_code -%}{%- when 'da' -%}Bedste værdi{%- when 'fi' -%}Edullisin{%- else -%}Bäst värde{%- endcase -%}
             </span>
           {% endif %}
 
