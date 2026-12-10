@@ -7,7 +7,7 @@
   {%- if cart.currency.iso_code == 'SEK' or cart.currency.iso_code == 'DKK' -%}{%- assign pk_save = pk_save | divided_by: 100.0 | round | times: 100 -%}{%- endif -%}
   {%- if pk_save > 0 -%}
   <a href="{{ pk.url }}" class="go-3pk" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 4px;padding:12px 14px;border:1.5px solid #22613A;border-radius:10px;background:#F2F8F4;color:#22613A;font-weight:700;font-size:15px;line-height:1.3;text-decoration:none">
-    <span>Eller köp 3 x 50 ml för {{ pk.price | money_without_trailing_zeros | replace: '.', ' ' }} – du sparar {{ pk_save | money_without_trailing_zeros | replace: '.', ' ' }}</span><span aria-hidden="true">→</span>
+    <span>{%- if request.locale.iso_code == 'fi' -%}Tai osta 3 × 50 ml hintaan {{ pk.price | money_without_trailing_zeros | replace: '.', ' ' }} ja säästä {{ pk_save | money_without_trailing_zeros | replace: '.', ' ' }}{%- else -%}Eller köp 3 x 50 ml för {{ pk.price | money_without_trailing_zeros | replace: '.', ' ' }} – du sparar {{ pk_save | money_without_trailing_zeros | replace: '.', ' ' }}{%- endif -%}</span><span aria-hidden="true">→</span>
   </a>
   {%- endif -%}
 {%- endif -%}
@@ -19,7 +19,7 @@
   {%- if cart.currency.iso_code == 'SEK' or cart.currency.iso_code == 'DKK' -%}{%- assign pk1_save = pk1_save | divided_by: 100.0 | round | times: 100 -%}{%- endif -%}
   {%- if pk1_save > 0 -%}
   <div class="go-3pk-save" style="margin:10px 0 4px;padding:12px 14px;border-radius:10px;background:#F2F8F4;color:#22613A;font-size:15px;line-height:1.4">
-    <strong>Du sparar {{ pk1_save | money_without_trailing_zeros | replace: '.', ' ' }}</strong> jämfört med 3 styck (<s>{{ pk1_three | money_without_trailing_zeros | replace: '.', ' ' }}</s>). <a href="{{ pk1.url }}" style="color:#22613A;text-decoration:underline">Bara en flaska? {{ pk1_price | money_without_trailing_zeros | replace: '.', ' ' }}</a>
+    {%- if request.locale.iso_code == 'fi' -%}<strong>Säästät {{ pk1_save | money_without_trailing_zeros | replace: '.', ' ' }}</strong> verrattuna kolmeen erilliseen pulloon (<s>{{ pk1_three | money_without_trailing_zeros | replace: '.', ' ' }}</s>). <a href="{{ pk1.url }}" style="color:#22613A;text-decoration:underline">Riittääkö yksi pullo? {{ pk1_price | money_without_trailing_zeros | replace: '.', ' ' }}</a>{%- else -%}<strong>Du sparar {{ pk1_save | money_without_trailing_zeros | replace: '.', ' ' }}</strong> jämfört med 3 styck (<s>{{ pk1_three | money_without_trailing_zeros | replace: '.', ' ' }}</s>). <a href="{{ pk1.url }}" style="color:#22613A;text-decoration:underline">Bara en flaska? {{ pk1_price | money_without_trailing_zeros | replace: '.', ' ' }}</a>{%- endif -%}
   </div>
   {%- endif -%}
 {%- endif -%}{%- endif -%}

@@ -302,7 +302,15 @@
         "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Log ind</a> for at betale hurtigere."
       },
       "estimated_total": "Estimeret totalbeløb",
-      "new_estimated_total": "Ny estimeret totalbeløb"
+      "new_estimated_total": "Ny estimeret totalbeløb",
+      "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Inkl. told og moms. Rabatter og <a href=\"{{ link }}\">fragt</a> beregnes ved betalingen.",
+      "duties_and_taxes_included_shipping_at_checkout_without_policy": "Inkl. told og moms. Rabatter og fragt beregnes ved betalingen.",
+      "taxes_included_shipping_at_checkout_with_policy_html": "Inkl. moms. Rabatter og <a href=\"{{ link }}\">fragt</a> beregnes ved betalingen.",
+      "taxes_included_shipping_at_checkout_without_policy": "Inkl. moms. Rabatter og fragt beregnes ved betalingen.",
+      "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html": "Inkl. told og moms. Rabatter og <a href=\"{{ link }}\">fragt</a> beregnes ved betalingen.",
+      "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy": "Inkl. told og moms. Rabatter og fragt beregnes ved betalingen.",
+      "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Inkl. moms. Rabatter og <a href=\"{{ link }}\">fragt</a> beregnes ved betalingen.",
+      "taxes_at_checkout_shipping_at_checkout_without_policy": "Inkl. moms. Rabatter og fragt beregnes ved betalingen."
     },
     "footer": {
       "payment": "Betalingsmetoder"

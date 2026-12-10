@@ -302,7 +302,15 @@
         "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Logga in</a> för att gå till kassan snabbare."
       },
       "estimated_total": "Beräknad totalsumma",
-      "new_estimated_total": "Nytt beräknat totalbelopp"
+      "new_estimated_total": "Nytt beräknat totalbelopp",
+      "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Inklusive tullar och moms. Rabatter och <a href=\"{{ link }}\">frakt</a> räknas ut i kassan.",
+      "duties_and_taxes_included_shipping_at_checkout_without_policy": "Inklusive tullar och moms. Rabatter och frakt räknas ut i kassan.",
+      "taxes_included_shipping_at_checkout_with_policy_html": "Inklusive moms. Rabatter och <a href=\"{{ link }}\">frakt</a> räknas ut i kassan.",
+      "taxes_included_shipping_at_checkout_without_policy": "Inklusive moms. Rabatter och frakt räknas ut i kassan.",
+      "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html": "Inklusive tullar och moms. Rabatter och <a href=\"{{ link }}\">frakt</a> räknas ut i kassan.",
+      "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy": "Inklusive tullar och moms. Rabatter och frakt räknas ut i kassan.",
+      "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Inklusive moms. Rabatter och <a href=\"{{ link }}\">frakt</a> räknas ut i kassan.",
+      "taxes_at_checkout_shipping_at_checkout_without_policy": "Inklusive moms. Rabatter och frakt räknas ut i kassan."
     },
     "footer": {
       "payment": "Betalningsmetoder"
