@@ -2473,8 +2473,8 @@
       "sorting": {
         "best_selling": "Bedst sælgende",
         "za": "Alfabetisk, Z-A",
-        "date_ascending": "Dato, ældst til nyest",
-        "date_descending": "Dato, ny til gammel"
+        "date_ascending": "Dato: ældste først",
+        "date_descending": "Dato: nyeste først"
       }
     },
     "errors": {

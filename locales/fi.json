@@ -79,7 +79,7 @@
     "error": "Virhe",
     "refresh_page": "Vaihtoehdon valinta päivittää koko sivun.",
     "link_messages": {
-      "new_window": "Avaa uuden ikkunan.",
+      "new_window": "Avautuu uuteen ikkunaan.",
       "external": "Avaa ulkoisen verkkosivuston."
     },
     "loading": "Ladataan...",
@@ -556,5 +556,14 @@
     "tsr_offer_heading": "Paras tarjouksemme: Kokoa oma pakettisi!",
     "tsr_offer_price_prefix": "Vain",
     "tsr_offer_price_suffix": "per pullo"
+  },
+  "shopify": {
+    "checkout": {
+      "general": {
+        "forwarding_indicator": {
+          "new_window": "Avautuu uuteen ikkunaan."
+        }
+      }
+    }
   }
 }
