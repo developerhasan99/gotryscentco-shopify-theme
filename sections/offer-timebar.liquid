@@ -361,7 +361,13 @@
 
       {%- if tb_timer -%}
         <div class="mgx-tb__timer">
-          <span class="mgx-tb__ends">{%- case request.locale.iso_code -%}{%- when 'da' -%}Slutter om{%- when 'fi' -%}Päättyy{%- else -%}Slutar om{%- endcase -%}</span>
+          <span class="mgx-tb__ends">
+          {%- case request.locale.iso_code -%}
+          {%- when 'sv' -%}Julleverans går ut om
+          {%- when 'da' -%}Slutter om
+          {%- when 'fi' -%}Päättyy
+          {%- else -%}Julleverans går ut om
+          {%- endcase -%}</span>
           <span class="mgx-tb__clock" data-mgx-countdown data-deadline="{{ tb_date | escape }}" role="timer" aria-live="off">
             {%- if tb_date != blank -%}
               <span class="mgx-tb__unit" data-mgx-days><span class="mgx-tb__num" data-unit="d">00</span><span class="mgx-tb__cap" data-cap="0" data-wg-notranslate>Dag</span></span>
