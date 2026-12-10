@@ -34,8 +34,10 @@
         {% for product in section.settings.collection.products limit: 5 %}
           {% assign selected_variant = product.selected_or_first_available_variant %}
           {% for variant in product.variants %}
-            {% if variant.title contains '100' %}
+            {% comment %} Fix 10 Dec: pick the first IN-STOCK 100 ml variant, so quick-add never posts a sold-out 24%/30% variant. {% endcomment %}
+            {% if variant.title contains '100' and variant.available %}
               {% assign selected_variant = variant %}
+              {% break %}
             {% endif %}
           {% endfor %}
           <div class="swiper-slide max-w-[250px]">
