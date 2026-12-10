@@ -1,0 +1,6 @@
+{%- comment -%} CRO12 (10 Dec, Ronnie 05:41Z "delivered within 2 to 4 working days"): native delivery line per language; Ronnie 06:00Z: just "2–4 days" here, "working days" only in FAQ/llms. Pass customs: true to add the no-customs line. {%- endcomment -%}
+{%- case request.locale.iso_code -%}
+{%- when 'da' -%}Leveres til <span class="shipping_location">{{ localization.country.name }}</span> inden for 2–4 dage.{%- if customs %} Ingen toldgebyrer.{%- endif -%}
+{%- when 'fi' -%}{%- if localization.country.iso_code == 'FI' -%}Toimitus Suomeen 2–4 päivässä.{%- else -%}Toimitus 2–4 päivässä.{%- endif -%}{%- if customs %} Ei tullimaksuja.{%- endif -%}
+{%- else -%}Levereras till <span class="shipping_location">{{ localization.country.name }}</span> inom 2–4 dagar.{%- if customs %} Inga tullavgifter.{%- endif -%}
+{%- endcase -%}

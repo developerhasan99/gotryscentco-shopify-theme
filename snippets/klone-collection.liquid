@@ -213,10 +213,9 @@
 
 <div class="!my-6">
   <p class="my-0 text-center font-semibold tracking-normal">
-    Levererat till
-    <span class="shipping_location">{{ localization.country.name }}</span>
-    inom 5 arbetsdagar. Inga tullavgifter.
+    {%- render 'go-delivery-line', customs: true -%}
   </p>
+  {%- render 'go-xmas-cutoff' -%}
 </div>
 
 <div class="flex justify-center gap-2">

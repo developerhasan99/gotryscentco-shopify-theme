@@ -1,0 +1,21 @@
+{%- comment -%} GO-LC2 (Ronnie 10 Dec 06:44Z): Christmas order-by line (22 Dec) + payment text line under the PDP delivery line. Order-by line hides after go_xday Dec 23:59 in the market zone (Helsinki for FI, Stockholm for SE/DK) via JS, because page cache makes Liquid now unreliable. Dankort + FI online bank confirmed on by Ronnie 06:32Z. Closure note dropped (Cal adds it). {%- endcomment -%}
+{%- assign go_lc2 = true -%}
+{%- if go_lc2 -%}
+{%- assign go_xday = 22 -%}
+{%- if localization.country.iso_code == 'FI' -%}{%- assign go_xtz = 'Europe/Helsinki' -%}{%- else -%}{%- assign go_xtz = 'Europe/Stockholm' -%}{%- endif -%}
+<p class="go-xmas-js my-0 text-center tracking-normal" data-tz="{{ go_xtz }}" data-last="2026-12-{{ go_xday }}" hidden style="margin-top:.35rem;font-size:.95em;">
+{%- case request.locale.iso_code -%}
+{%- when 'da' -%}Bestil senest {{ go_xday }}. december, så når det frem inden jul.
+{%- when 'fi' -%}Tilaa viimeistään {{ go_xday }}.12., niin ehdit saada sen jouluksi.
+{%- else -%}Beställ senast {{ go_xday }} december så hinner det fram till jul.
+{%- endcase -%}
+</p>
+<p class="go-pay-line my-0 text-center tracking-normal" style="margin-top:.25rem;font-size:.9em;">
+{%- case localization.country.iso_code -%}
+{%- when 'DK' -%}{%- if request.locale.iso_code == 'sv' -%}Betala med MobilePay, Dankort, Klarna eller kort{%- else -%}Betal med MobilePay, Dankort, Klarna eller kort{%- endif -%}
+{%- when 'FI' -%}{%- if request.locale.iso_code == 'sv' -%}Betala med MobilePay, nätbank, Klarna eller kort{%- else -%}Maksa MobilePaylla, verkkopankilla, Klarnalla tai kortilla{%- endif -%}
+{%- else -%}Betala med Swish, Klarna eller kort
+{%- endcase -%}
+</p>
+<script>(function(){try{document.querySelectorAll('.go-xmas-js[hidden]').forEach(function(el){var d=new Intl.DateTimeFormat('en-CA',{timeZone:el.dataset.tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());if(d<=el.dataset.last){el.hidden=false;}});}catch(e){}})();</script>
+{%- endif -%}
