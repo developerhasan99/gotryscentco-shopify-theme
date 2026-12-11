@@ -564,7 +564,7 @@
                 @click="$store.qb.activeCategory = 'All'"
                 :class="$store.qb.activeCategory === 'All' ? 'mgx-pill-active' : 'mgx-pill'"
                 class="px-2 py-1.5 rounded-full font-semibold border-2 border-solid cursor-pointer mgx-hover-selected">
-                Bästsäljare
+                {%- case request.locale.iso_code -%}{%- when 'da' -%}Bestseller{%- when 'fi' -%}Myydyin{%- else -%}Bästsäljare{%- endcase -%}
               </button>
 
               <button
@@ -631,7 +631,7 @@
                       <span
                         x-show="product.tags.some(tag => tag.toLowerCase() === 'bestseller')"
                         class="shrink-0 px-2 py-0.5 rounded-full bg-[#22613a] text-white text-[10px] font-semibold leading-tight">
-                        Bästsäljare
+                        {%- case request.locale.iso_code -%}{%- when 'da' -%}Bestseller{%- when 'fi' -%}Myydyin{%- else -%}Bästsäljare{%- endcase -%}
                       </span>
                     </div>
 

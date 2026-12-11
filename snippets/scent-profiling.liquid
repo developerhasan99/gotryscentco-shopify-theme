@@ -227,9 +227,9 @@
       </div>
       <figcaption class="text-sm text-gray-800">
         {% case product.metafields.custom.scent_intensity %}
-          {% when 1 %}Light
-        {% when 2 %}Medium
-      {% when 3 %}Strong
+          {% when 1 %}{%- case request.locale.iso_code -%}{%- when 'da' -%}Let{%- when 'fi' -%}Kevyt{%- else -%}Lätt{%- endcase -%}
+        {% when 2 %}{%- case request.locale.iso_code -%}{%- when 'da' -%}Medium{%- when 'fi' -%}Keskivahva{%- else -%}Medel{%- endcase -%}
+      {% when 3 %}{%- case request.locale.iso_code -%}{%- when 'da' -%}Kraftig{%- when 'fi' -%}Voimakas{%- else -%}Stark{%- endcase -%}
     {% else %}
       {{ product.metafields.custom.scent_intensity }}
   {% endcase %}

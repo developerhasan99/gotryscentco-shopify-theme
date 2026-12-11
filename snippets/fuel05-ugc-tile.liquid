@@ -22,6 +22,11 @@
   {%- endcomment -%}
   {%- liquid
     assign tile_label = 'Spela video'
+    if request.locale.iso_code == 'da'
+      assign tile_label = 'Afspil video'
+    elsif request.locale.iso_code == 'fi'
+      assign tile_label = 'Toista video'
+    endif
     if product_item != blank
       assign tile_label = tile_label | append: ', ' | append: product_item.title
     endif
