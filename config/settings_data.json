@@ -170,9 +170,9 @@
         "disabled": false,
         "settings": {}
       },
-      "8218531531362863771": {
-        "type": "shopify://apps/kite-discount-free-gift/blocks/app-embed/2c7302c4-455d-4078-a829-48563ba26089",
-        "disabled": true,
+      "9122569156222951699": {
+        "type": "shopify://apps/compass/blocks/compass-embed/01a256b4-22aa-707a-9954-762d8a47923e",
+        "disabled": false,
         "settings": {}
       }
     },
