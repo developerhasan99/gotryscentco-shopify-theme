@@ -15,6 +15,25 @@
   </section>
   {%- endif -%}
 {%- endif -%}
+{%- comment -%} BT3 (12 Dec): one FAQPage from the visible FAQ questions (h3 ending "?") inside the go-cmp block. faq-section-schema skips when this emits. {%- endcomment -%}
+{%- if product.description contains 'go-cmp' -%}
+  {%- assign fparts = product.description | split: '<div class="go-cmp">' -%}
+  {%- assign fblock = fparts[1] | split: '</div>' | first -%}
+  {%- assign fq = fblock | split: '<h3>' -%}
+  {%- assign fn = 0 -%}{%- assign fjson = '' -%}
+  {%- for seg in fq offset: 1 -%}
+    {%- assign q = seg | split: '</h3>' | first | strip_html | strip -%}
+    {%- assign qlast = q | slice: -1 -%}
+    {%- assign a = seg | split: '</h3>' | last | split: '</p>' | first | strip_html | strip | strip_newlines -%}
+    {%- if qlast == '?' and a != blank -%}
+      {%- if fn > 0 -%}{%- assign fjson = fjson | append: ',' -%}{%- endif -%}
+      {%- assign qj = q | json -%}{%- assign aj = a | json -%}
+      {%- assign fjson = fjson | append: '{"@type":"Question","name":' | append: qj | append: ',"acceptedAnswer":{"@type":"Answer","text":' | append: aj | append: '}}' -%}
+      {%- assign fn = fn | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if fn >= 2 -%}<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{{ fjson }}]}</script>{%- endif -%}
+{%- endif -%}
 {%- comment -%} B-018: localized "more scents" links from metafield custom.more_scents {sv,da,fi} (store writer 6 Dec) {%- endcomment -%}
 {%- assign ms = product.metafields.custom.more_scents.value -%}
 {%- if ms -%}

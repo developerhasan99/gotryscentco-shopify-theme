@@ -1,0 +1,51 @@
+{%- comment -%}
+  faq-section-schema: emits ONE FAQPage JSON-LD from the collapsible-row blocks of the
+  section that renders it (Dawn collapsible-content / fmx_faq style).
+  Usage, at the end of the section file:  {% render 'faq-section-schema', section: section %}
+  Rules:
+  - only blocks whose heading ends with "?" count (skips "Så doftar den", disclaimers, notes)
+  - needs >= 2 questions
+  - skips if this is a product whose description already carries a FAQ (<details>) or "FAQPage",
+    so faq-auto-schema / inline body FAQ stays the single FAQPage node on that page
+{%- endcomment -%}
+{%- liquid
+  assign skip = false
+  if product and product.description contains 'FAQPage'
+    assign skip = true
+  endif
+  if product and product.description contains '<details'
+    assign skip = true
+  endif
+  if product and product.description contains 'go-cmp'
+    assign sp = product.description | split: '<div class="go-cmp">'
+    assign sb = sp[1] | split: '</div>' | first
+    if sb contains '?</h3>'
+      assign skip = true
+    endif
+  endif
+  assign n = 0
+  for block in section.blocks
+    assign q = block.settings.heading | strip_html | strip
+    assign last = q | slice: -1
+    assign a = block.settings.row_content | default: block.settings.text | default: block.settings.content | strip_html | strip
+    if last == '?' and a != blank
+      assign n = n | plus: 1
+    endif
+  endfor
+-%}
+{%- unless skip or n < 2 -%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{%- assign first = true -%}
+{%- for block in section.blocks -%}
+  {%- assign q = block.settings.heading | strip_html | strip -%}
+  {%- assign last = q | slice: -1 -%}
+  {%- assign a = block.settings.row_content | default: block.settings.text | default: block.settings.content | strip_html | strip | strip_newlines -%}
+  {%- if last == '?' and a != blank -%}
+    {%- unless first -%},{%- endunless -%}{%- assign first = false -%}
+    {"@type":"Question","name":{{ q | json }},"acceptedAnswer":{"@type":"Answer","text":{{ a | json }}}}
+  {%- endif -%}
+{%- endfor -%}
+]}
+</script>
+{%- endunless -%}
