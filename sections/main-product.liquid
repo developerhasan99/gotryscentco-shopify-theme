@@ -358,7 +358,8 @@
               {%- comment -%} GO-LC1 (10 Dec): show the per-bottle line only when it really is cheaper than the bottle on this page. {%- endcomment -%}
               {%- if tsr_bundle_size > 0 -%}{%- assign tsr_pb = block.settings.product.price | divided_by: tsr_bundle_size -%}{%- else -%}{%- assign tsr_pb = block.settings.product.price -%}{%- endif -%}
               {%- assign tsr_cur = product.selected_or_first_available_variant.price -%}
-              {%- if tsr_pb < tsr_cur %}
+              {%- comment -%} GO-R-PRICE (13 Dec): no per-bottle line on gift sets/multipacks. {%- endcomment -%}{%- assign tsr_multi = false -%}{%- if product.tags contains 'presentset' or product.type == 'Parfympaket' -%}{%- assign tsr_multi = true -%}{%- endif -%}
+              {%- if tsr_pb < tsr_cur and tsr_multi == false %}
               <p class="m-0 tracking-normal text-slate-600 text-sm md:text-base">
                {{ 'bundle.tsr_offer_price_prefix' | t }}
                <strong class="text-slate-900">
