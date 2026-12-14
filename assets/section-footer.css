@@ -506,3 +506,21 @@
     }
   }
 }
+
+
+/* Footer redesign: keep the four content columns together and place Shop/social controls below. */
+.footer__extras {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.6rem;
+  margin-top: 2.4rem;
+  flex-wrap: wrap;
+}
+
+@media screen and (max-width: 749px) {
+  .footer__extras {
+    justify-content: center;
+    margin-top: 1.2rem;
+  }
+}
