@@ -81,48 +81,14 @@
                     {%- if block.settings.menu != blank -%}
                       <ul class="footer-block__details-content list-unstyled">
                         {%- for link in block.settings.menu.links -%}
-                          {%- assign footer_source_title = link.title | strip | downcase -%}
-                          {%- assign footer_link_label = blank -%}
-
-                          {%- if block.settings.heading == 'About Us' -%}
-                            {%- case footer_source_title -%}
-                              {%- when 'om', 'om oss', 'about', 'about us' -%}{%- assign footer_link_label = 'About' -%}
-                              {%- when 'bloggar', 'blogg', 'blogs', 'blog' -%}{%- assign footer_link_label = 'Blogs' -%}
-                              {%- when 'handla', 'shop', 'alla dofter', 'all fragrances' -%}{%- assign footer_link_label = 'Shop' -%}
-                              {%- when 'män', 'man', 'men', 'parfym herr', "men's perfume" -%}{%- assign footer_link_label = 'Men' -%}
-                              {%- when 'kvinnor', 'women' -%}{%- assign footer_link_label = 'Women' -%}
-                              {%- when 'parfymset', 'perfume sets' -%}{%- assign footer_link_label = 'Perfume Sets' -%}
-                              {%- when 'julklappar', 'christmas gifts' -%}{%- assign footer_link_label = 'Christmas Gifts' -%}
-                              {%- when 'dejtdofter', 'date night fragrances' -%}{%- assign footer_link_label = 'Date Night Fragrances' -%}
-                              {%- when 'festdofter', 'party fragrances' -%}{%- assign footer_link_label = 'Party Fragrances' -%}
-                              {%- when 'bröllopsdofter', 'brollopsdofter', 'wedding fragrances' -%}{%- assign footer_link_label = 'Wedding Fragrances' -%}
-                              {%- when 'presentset', 'gift sets' -%}{%- assign footer_link_label = 'Gift Sets' -%}
-                              {%- when 'parfym dam', "women's perfume" -%}{%- assign footer_link_label = "Women's Perfume" -%}
-                            {%- endcase -%}
-                          {%- elsif block.settings.heading == 'Information' -%}
-                            {%- case footer_source_title -%}
-                              {%- when 'integritetspolicy', 'privacy policy' -%}{%- assign footer_link_label = 'Privacy Policy' -%}
-                              {%- when 'användarvillkor', 'anvandarvillkor', 'terms of service' -%}{%- assign footer_link_label = 'Terms of Service' -%}
-                              {%- when 'återbetalning och returer', 'aterbetalning och returer', 'refund and returns policy' -%}{%- assign footer_link_label = 'Refund and Returns Policy' -%}
-                              {%- when 'leveranspolicy', 'shipping policy' -%}{%- assign footer_link_label = 'Shipping Policy' -%}
-                              {%- when 'frånträda avtal här', 'frantrada avtal har', 'withdraw from contract here' -%}{%- assign footer_link_label = 'Withdraw from Contract Here' -%}
-                              {%- when 'avbeställningspolicy', 'avbestallningspolicy', 'cancellation policy' -%}{%- assign footer_link_label = 'Cancellation Policy' -%}
-                              {%- when 'utgivarinformation', 'imprint information' -%}{%- assign footer_link_label = 'Imprint Information' -%}
-                            {%- endcase -%}
-                          {%- else -%}
-                            {%- assign footer_link_label = link.title -%}
-                          {%- endif -%}
-
-                          {%- if footer_link_label != blank -%}
-                            <li>
-                              <a
-                                href="{{ link.url }}"
-                                class="link link--text list-menu__item list-menu__item--link{% if link.active %} list-menu__item--active{% endif %}"
-                              >
-                                {{ footer_link_label | escape }}
-                              </a>
-                            </li>
-                          {%- endif -%}
+                          <li>
+                            <a
+                              href="{{ link.url }}"
+                              class="link link--text list-menu__item list-menu__item--link{% if link.active %} list-menu__item--active{% endif %}"
+                            >
+                              {{ link.title | escape }}
+                            </a>
+                          </li>
                         {%- endfor -%}
                       </ul>
                     {%- endif -%}
@@ -182,9 +148,8 @@
               </div>
             {%- endfor -%}
           {%- endif -%}
-          </div>
           <div
-            class="footer__extras{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+            class="{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
             {% if settings.animations_reveal_on_scroll %}
               data-cascade
             {% endif %}
