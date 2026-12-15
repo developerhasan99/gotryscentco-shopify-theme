@@ -15,7 +15,7 @@
         "custom_rating_text_dPCxiy": {
           "type": "custom_rating_text",
           "settings": {
-            "text": "4,9/5 baserat på över 10 000 recensioner"
+            "text": "Över 10 000 verifierade doftälskare"
           }
         },
         "title": {
@@ -33,7 +33,7 @@
         "custom_liquid_hrizd3": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "{% render 'scent-profiling' %}"
+            "custom_liquid": "{% if product.metafields.custom.scent_description != blank %}<p class=\"pm-sdesc\">{{ product.metafields.custom.scent_description }}</p>{% endif %}"
           }
         },
         "cheaper_than_yDGYG9": {
@@ -41,48 +41,6 @@
           "disabled": true,
           "settings": {
             "number": 0
-          }
-        },
-        "variant_picker": {
-          "type": "variant_picker",
-          "disabled": true,
-          "settings": {
-            "picker_type": "button",
-            "swatch_shape": "circle"
-          }
-        },
-        "text_fQLMC7": {
-          "type": "text",
-          "disabled": true,
-          "settings": {
-            "text": "Scent Notes: {{ product.metafields.custom.top_notes.value.heading.value }}",
-            "text_style": "subtitle"
-          }
-        },
-        "price": {
-          "type": "price",
-          "disabled": true,
-          "settings": {}
-        },
-        "quantity_selector": {
-          "type": "quantity_selector",
-          "disabled": true,
-          "settings": {}
-        },
-        "buy_buttons": {
-          "type": "buy_buttons",
-          "disabled": true,
-          "settings": {
-            "show_dynamic_checkout": false,
-            "show_gift_card_recipient": true
-          }
-        },
-        "atc_bundle_builder_aLJUaV": {
-          "type": "atc_bundle_builder",
-          "settings": {
-            "collection_handles": "top-sellers:Bestsellers,new",
-            "skip_atc_button": true,
-            "open_checkout": false
           }
         },
         "tsr_block_wBLHK7": {
@@ -116,13 +74,6 @@
           "type": "shipping_text",
           "disabled": true,
           "settings": {}
-        },
-        "custom_liquid_G7fm64": {
-          "type": "custom_liquid",
-          "disabled": true,
-          "settings": {
-            "custom_liquid": "{% render 'atc-bundle-builder' %}"
-          }
         },
         "custom_liquid_eKzwKK": {
           "type": "custom_liquid",
@@ -172,7 +123,8 @@
             "icon": "perfume",
             "content": "<p>Våra dofter går långt utöver enkelt parfymerat vatten. På Try Scent erbjuder vi högkvalitativ Eau de Parfum (EDP) med en parfymoljakoncentration på 19–21 %, vilket garanterar en långvarig doft, utmärkt projektion och djup.</p><p>Till skillnad från lätta kroppssprayer eller parfymerade vatten är våra kompositioner gjorda för att sitta kvar på din hud i många timmar – ofta till och med nästa dag. Du kan njuta av en intensiv, förfinad doftupplevelse till en bråkdel av priset för lyxmärken.</p>",
             "page": ""
-          }
+          },
+          "disabled": true
         },
         "collapsible_tab_nhKiAc": {
           "type": "collapsible_tab",
@@ -181,7 +133,8 @@
             "icon": "perfume",
             "content": "<p>Procentandelen anger koncentrationen av rena doftoljor i produkten. I vårt fall betyder 19-21 % parfymkoncentration:</p><p>✔️ Den klassificeras som Eau de Parfum (EDP) — en av de mest intensiva parfymtyperna som finns för dagligt bruk.</p><p>✔️ Högt innehåll av doftoljor säkerställer utmärkt hållbarhet — doften håller sig märkbar på huden i många timmar, ofta till nästa dag.</p><p>✔️ Stark projektion och djup — doften vecklas ut i lager och bibehåller en rik, bestående karaktär. Som jämförelse: 5-15 % doftoljor. 15-25 %, så våra parfymer ligger i den övre delen av denna kategori. 25 %, men är ofta mycket dyrare. Kort sagt: Med 19-21 % får du en intensiv, långvarig och högkvalitativ doftupplevelse — perfekt för alla som vill ha designerliknande prestanda till ett överkomligt pris.</p>",
             "page": ""
-          }
+          },
+          "disabled": true
         },
         "collapsible_tab_ydfzCq": {
           "type": "collapsible_tab",
@@ -198,37 +151,23 @@
           "settings": {
             "share_label": "Share"
           }
-        },
-        "pk3_line": {
-          "type": "custom_liquid",
-          "settings": {
-            "custom_liquid": "{% render 'go-3pack-line' %}"
-          }
         }
       },
       "block_order": [
-        "title",
         "custom_rating_text_dPCxiy",
+        "title",
         "inspired_by_YtFaP4",
+        "cheaper_than_yDGYG9",
         "selling_points_9tdid6",
         "custom_liquid_hrizd3",
-        "cheaper_than_yDGYG9",
-        "variant_picker",
-        "text_fQLMC7",
-        "price",
-        "pk3_line",
-        "quantity_selector",
-        "buy_buttons",
-        "atc_bundle_builder_aLJUaV",
+        "reactive_variant_selector_JyFrkg",
+        "shipping_text_HCVN8A",
+        "custom_liquid_eKzwKK",
+        "money_back_eKXfnE",
         "tsr_block_wBLHK7",
         "videos_Mhak3R",
         "dialect_notes_NHiwen",
-        "reactive_variant_selector_JyFrkg",
-        "shipping_text_HCVN8A",
-        "custom_liquid_G7fm64",
-        "custom_liquid_eKzwKK",
         "icon_with_text_rgXMXN",
-        "money_back_eKXfnE",
         "people_purchased_cYxaYJ",
         "cta_review_g7n3R8",
         "expanded_notes_HrkwnP",
@@ -325,7 +264,8 @@
         "background_color": "#faf9f6",
         "padding_top": 72,
         "padding_bottom": 40
-      }
+      },
+      "disabled": true
     },
     "stacks_up_xtpACd": {
       "type": "stacks-up",
@@ -397,7 +337,8 @@
         "btn_url": "/products/6x-50ml-perfume-bottles",
         "padding_top": 32,
         "padding_bottom": 72
-      }
+      },
+      "disabled": true
     },
     "image_and_text_UBpNnL": {
       "type": "image-and-text",
@@ -972,21 +913,115 @@
     "go_description": {
       "type": "go-description",
       "settings": {}
+    },
+    "gotry_faq": {
+      "type": "faq-section",
+      "blocks": {
+        "gotry_faq_1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Är det parfymerat vatten?",
+            "row_content": "<p>Nej. GoTryScent erbjuder Eau de Parfum (EDP) med en parfymoljekoncentration på 19–21 %. Det ger en fylligare doft med god projektion och hållbarhet jämfört med lättare kroppssprayer och parfymerade vatten.</p>"
+          }
+        },
+        "gotry_faq_2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Vad betyder 19–21 % parfym?",
+            "row_content": "<p>Procentandelen anger koncentrationen av doftoljor i parfymen. Våra dofter ligger på 19–21 % och är framtagna som Eau de Parfum (EDP).</p><p>Den höga koncentrationen bidrar till en tydlig doftprofil och lång hållbarhet. Hur länge doften upplevs kan variera beroende på hudtyp och applicering.</p>"
+          }
+        },
+        "gotry_faq_3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Luktar dofterna som designerdoften de är inspirerade av?",
+            "row_content": "<p>Våra dofter är inspirerade tolkningar som fångar karaktären hos välkända designerparfymer. Produktsidan anger 95 % doftlikhet. De ska inte förväxlas med eller betraktas som identiska med originalprodukterna.</p>"
+          }
+        },
+        "gotry_faq_4": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Hur länge håller doften?",
+            "row_content": "<p>GoTryScent anger upp till 12 timmars doft. Den faktiska hållbarheten varierar med hudtyp, väder och hur parfymen appliceras. För bästa resultat, applicera på rena pulspunkter.</p>"
+          }
+        },
+        "gotry_faq_5": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Är era parfymer veganska och djurförsöksfria?",
+            "row_content": "<p>Ja. GoTryScent anger att parfymerna är veganska och djurförsöksfria.</p>"
+          }
+        },
+        "gotry_faq_6": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Kan jag returnera om jag inte gillar doften?",
+            "row_content": "<p>Ja. GoTryScent erbjuder 60 dagars pengarna-tillbaka-garanti. Om du inte är nöjd kan du begära retur inom 60 dagar enligt returvillkoren.</p>"
+          }
+        },
+        "gotry_faq_7": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Hur lång är leveranstiden?",
+            "row_content": "<p>Beställningar till Sverige levereras normalt inom 2–4 arbetsdagar.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "gotry_faq_1",
+        "gotry_faq_2",
+        "gotry_faq_3",
+        "gotry_faq_4",
+        "gotry_faq_5",
+        "gotry_faq_6",
+        "gotry_faq_7"
+      ],
+      "settings": {
+        "heading": "Vanliga frågor",
+        "heading_size": "h1",
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "gotry_fm_notes": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<style>\n  .gotry-fm-notes{background:#000;color:#fff;padding:76px 0 80px}\n  .gotry-fm-notes .page-width{max-width:1200px;margin:0 auto;padding:0 24px}\n  .gotry-fm-notes__eyebrow{margin:0 0 12px;text-align:center;color:#c8a96e;font-size:11px;letter-spacing:.22em;text-transform:uppercase}\n  .gotry-fm-notes h2{margin:0 0 38px;text-align:center;color:#fff;font-size:clamp(28px,4vw,42px);font-weight:700;letter-spacing:-.02em}\n  .gotry-fm-notes__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}\n  .gotry-fm-notes__tile{min-width:0;min-height:250px;padding:28px 22px;background:#101010;border:1px solid #292929;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}\n  .gotry-fm-notes__tile img{width:100px;height:100px;object-fit:contain;margin:0 auto 18px;filter:grayscale(1)}\n  .gotry-fm-notes__label{margin:0 0 10px;color:#c8a96e;font-size:11px;letter-spacing:.18em;text-transform:uppercase}\n  .gotry-fm-notes__names{margin:0;color:#fff;font-size:20px;font-weight:600;line-height:1.45}\n  .gotry-fm-notes__description{margin:12px 0 0;color:#aaa;font-size:14px;line-height:1.7}\n  .gotry-fm-notes__attributes{display:flex;justify-content:center;gap:12px 36px;flex-wrap:wrap;margin:36px auto 0;padding-top:26px;border-top:1px solid #292929}\n  .gotry-fm-notes__attribute{min-width:120px;text-align:center}\n  .gotry-fm-notes__attribute strong{display:block;margin-bottom:6px;color:#c8a96e;font-size:10px;letter-spacing:.16em;text-transform:uppercase}\n  .gotry-fm-notes__attribute span{color:#eee;font-size:14px}\n  @media(max-width:749px){.gotry-fm-notes{padding:52px 0}.gotry-fm-notes .page-width{padding:0 16px}.gotry-fm-notes__grid{grid-template-columns:1fr;gap:12px}.gotry-fm-notes__tile{min-height:190px;padding:22px 18px}.gotry-fm-notes__tile img{width:76px;height:76px}.gotry-fm-notes__names{font-size:18px}.gotry-fm-notes__attributes{gap:18px 24px}}\n</style>\n{%- assign top_meta = product.metafields.custom.top_notes.value -%}\n{%- assign middle_meta = product.metafields.custom.middle_notes.value -%}\n{%- assign base_meta = product.metafields.custom.base_notes.value -%}\n{%- assign main_note_items = product.metafields.custom.main_notes.value -%}\n{%- assign top_name = top_meta.heading | split: '·' | first | strip -%}\n{%- assign middle_name = middle_meta.heading | split: '·' | first | strip -%}\n{%- assign base_name = base_meta.heading | split: '·' | first | strip -%}\n{%- assign top_icon = blank -%}{%- assign middle_icon = blank -%}{%- assign base_icon = blank -%}\n{%- for note in main_note_items -%}\n  {%- if top_icon == blank and note.name == top_name -%}{%- assign top_icon = note.icon -%}{%- endif -%}\n  {%- if middle_icon == blank and note.name == middle_name -%}{%- assign middle_icon = note.icon -%}{%- endif -%}\n  {%- if base_icon == blank and note.name == base_name -%}{%- assign base_icon = note.icon -%}{%- endif -%}\n{%- endfor -%}\n{%- if top_icon == blank -%}{%- assign top_icon = main_note_items[0].icon -%}{%- endif -%}\n{%- if middle_icon == blank -%}{%- assign middle_icon = main_note_items[3].icon -%}{%- endif -%}\n{%- if base_icon == blank -%}{%- assign base_icon = main_note_items[7].icon -%}{%- endif -%}\n<section class=\"gotry-fm-notes\">\n  <div class=\"page-width\">\n    <h2>Doftnoter</h2>\n    <div class=\"gotry-fm-notes__grid\">\n      <article class=\"gotry-fm-notes__tile\">\n        {%- if top_icon != blank -%}<img src=\"{{ top_icon | image_url: width: 240 }}\" alt=\"{{ top_name | escape }}\" loading=\"lazy\" width=\"100\" height=\"100\">{%- endif -%}\n        <p class=\"gotry-fm-notes__label\">Topp</p>\n        <p class=\"gotry-fm-notes__names\">{{ top_meta.heading }}</p>\n        <p class=\"gotry-fm-notes__description\">{{ top_meta.description | metafield_text }}</p>\n      </article>\n      <article class=\"gotry-fm-notes__tile\">\n        {%- if middle_icon != blank -%}<img src=\"{{ middle_icon | image_url: width: 240 }}\" alt=\"{{ middle_name | escape }}\" loading=\"lazy\" width=\"100\" height=\"100\">{%- endif -%}\n        <p class=\"gotry-fm-notes__label\">Hjärta</p>\n        <p class=\"gotry-fm-notes__names\">{{ middle_meta.heading }}</p>\n        <p class=\"gotry-fm-notes__description\">{{ middle_meta.description | metafield_text }}</p>\n      </article>\n      <article class=\"gotry-fm-notes__tile\">\n        {%- if base_icon != blank -%}<img src=\"{{ base_icon | image_url: width: 240 }}\" alt=\"{{ base_name | escape }}\" loading=\"lazy\" width=\"100\" height=\"100\">{%- endif -%}\n        <p class=\"gotry-fm-notes__label\">Bas</p>\n        <p class=\"gotry-fm-notes__names\">{{ base_meta.heading }}</p>\n        <p class=\"gotry-fm-notes__description\">{{ base_meta.description | metafield_text }}</p>\n      </article>\n    </div>\n    <div class=\"gotry-fm-notes__attributes\">\n      {%- if product.metafields.custom.fragrance_family != blank -%}<div class=\"gotry-fm-notes__attribute\"><strong>Doftfamilj</strong><span>{{ product.metafields.custom.fragrance_family | metafield_text }}</span></div>{%- endif -%}\n      {%- if product.metafields.custom.occasion != blank -%}<div class=\"gotry-fm-notes__attribute\"><strong>Tillfälle</strong><span>{{ product.metafields.custom.occasion | metafield_text }}</span></div>{%- endif -%}\n      {%- if product.metafields.custom.season != blank -%}<div class=\"gotry-fm-notes__attribute\"><strong>Säsong</strong><span>{{ product.metafields.custom.season | metafield_text }}</span></div>{%- endif -%}\n    </div>\n  </div>\n</section>",
+        "color_scheme": "scheme-1",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "gotry_fm_comparison": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<style>\n  .gotry-fm-compare{background:#f8f7f4;color:#151515;padding:78px 0}\n  .gotry-fm-compare .page-width{max-width:1120px;margin:0 auto;padding:0 24px}\n  .gotry-fm-compare__kicker{text-align:center;margin:0 0 12px;color:#226139;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}\n  .gotry-fm-compare h2{text-align:center;margin:0 auto 38px;font-size:clamp(28px,4vw,42px);line-height:1.15;font-weight:700;letter-spacing:-.025em}\n  .gotry-fm-compare__table{overflow:hidden;border:1px solid #dedbd4;border-radius:14px;background:#fff}\n  .gotry-fm-compare__row{display:grid;grid-template-columns:1.25fr 1fr 1fr}\n  .gotry-fm-compare__row>div{padding:17px 20px;border-bottom:1px solid #e8e5df;font-size:14px;line-height:1.5}\n  .gotry-fm-compare__row:last-child>div{border-bottom:0}\n  .gotry-fm-compare__head{background:#171717;color:#fff;font-weight:700}\n  .gotry-fm-compare__head>div:nth-child(2){background:#226139;color:#fff}\n  .gotry-fm-compare__feature{font-weight:650}\n  .gotry-fm-compare__ours{background:#f1f6f1;font-weight:650;color:#174b2b}\n  .gotry-fm-compare__muted{color:#777}\n  @media(max-width:640px){.gotry-fm-compare{padding:54px 0}.gotry-fm-compare .page-width{padding:0 12px}.gotry-fm-compare__row{grid-template-columns:1.05fr 1fr 1fr}.gotry-fm-compare__row>div{padding:12px 9px;font-size:11px;overflow-wrap:anywhere}.gotry-fm-compare__head>div{font-size:10px;letter-spacing:.02em}}\n</style>\n<section class=\"gotry-fm-compare\">\n  <div class=\"page-width\">\n    <p class=\"gotry-fm-compare__kicker\">MAGYX vs. original</p>\n    <h2>Så står sig MAGYX</h2>\n    <div class=\"gotry-fm-compare__table\" role=\"table\" aria-label=\"MAGYX jämfört med andra alternativ och designermärken\">\n      <div class=\"gotry-fm-compare__row gotry-fm-compare__head\" role=\"row\"><div>Fördel</div><div>MAGYX</div><div>Designermärken</div></div>\n      <div class=\"gotry-fm-compare__row\" role=\"row\"><div class=\"gotry-fm-compare__feature\">Doftkoncentration</div><div class=\"gotry-fm-compare__ours\">19–21 % parfymolja</div><div class=\"gotry-fm-compare__muted\">Varierar mellan produkter</div></div>\n      <div class=\"gotry-fm-compare__row\" role=\"row\"><div class=\"gotry-fm-compare__feature\">Hållbarhet</div><div class=\"gotry-fm-compare__ours\">Upp till 12 timmar</div><div class=\"gotry-fm-compare__muted\">Varierar mellan produkter</div></div>\n      <div class=\"gotry-fm-compare__row\" role=\"row\"><div class=\"gotry-fm-compare__feature\">Pris</div><div class=\"gotry-fm-compare__ours\">Upp till 90 % lägre</div><div class=\"gotry-fm-compare__muted\">Designerpris</div></div>\n      <div class=\"gotry-fm-compare__row\" role=\"row\"><div class=\"gotry-fm-compare__feature\">Doftlikhet</div><div class=\"gotry-fm-compare__ours\">95 % doftlikhet</div><div class=\"gotry-fm-compare__muted\">Originaldoft</div></div>\n      <div class=\"gotry-fm-compare__row\" role=\"row\"><div class=\"gotry-fm-compare__feature\">Tillverkning</div><div class=\"gotry-fm-compare__ours\">Tillverkad i EU</div><div class=\"gotry-fm-compare__muted\">Varierar mellan märken</div></div>\n      <div class=\"gotry-fm-compare__row\" role=\"row\"><div class=\"gotry-fm-compare__feature\">Retur och trygghet</div><div class=\"gotry-fm-compare__ours\">60 dagars pengarna-tillbaka-garanti</div><div class=\"gotry-fm-compare__muted\">Varierar mellan märken</div></div>\n    </div>\n  </div>\n</section>",
+        "color_scheme": "scheme-1",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
     }
   },
   "order": [
     "main",
     "you_may_like_YAVKzE",
     "go_description",
-    "scent_breakdown_rG4H3T",
-    "stacks_up_xtpACd",
+    "gotry_faq",
+    "gotry_fm_notes",
+    "gotry_fm_comparison",
+    "feature_highlights_QPVALL",
     "image_and_text_UBpNnL",
     "massive_review_kNQzrH",
-    "floating-atc",
-    "feature_highlights_QPVALL",
     "image_and_text_RDUKE4",
     "related-products",
     "cupid-images-slider",
-    "1751863713a9594609"
+    "1751863713a9594609",
+    "floating-atc",
+    "scent_breakdown_rG4H3T",
+    "stacks_up_xtpACd"
   ]
 }
