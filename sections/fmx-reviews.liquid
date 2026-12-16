@@ -40,21 +40,10 @@ class="pm-reviews pm-reviews--{{ section.id }} color-{{ section.settings.color_s
 
     {%- liquid
       assign manual_reviews = section.blocks | where: 'type', 'review'
-      assign app_blocks = section.blocks | where: 'type', '@app'
     -%}
     {%- for block in section.blocks -%}
       {%- if block.type == '@app' -%}{% render block %}{%- endif -%}
     {%- endfor -%}
-
-    {%- comment -%} The product's own Judge.me reviews: once it has any, or when no reviews are entered by hand. {%- endcomment -%}
-    {%- assign own_count = product.metafields.reviews.rating_count.value | plus: 0 -%}
-    {%- assign show_judgeme = false -%}
-    {%- if manual_reviews.size == 0 or own_count > 0 -%}{%- assign show_judgeme = true -%}{%- endif -%}
-    {%- if product != blank and show_judgeme and app_blocks.size == 0 -%}
-      <div id="judgeme_product_reviews" class="jdgm-widget jdgm-review-widget" data-product-title="{{ product.title | escape }}" data-id="{{ product.id }}">
-        {{ product.metafields.judgeme.widget }}
-      </div>
-    {%- endif -%}
 
     {%- if manual_reviews.size > 0 -%}
     {%- comment -%} layout = carousel: the same cards as Swiper slides; grid (default): masonry + Load more {%- endcomment -%}
