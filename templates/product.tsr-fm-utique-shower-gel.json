@@ -43,6 +43,7 @@
         "quantity_breaker_fm": {
           "type": "quantity_breaker",
           "settings": {
+            "picker_collection": "",
             "size_order": "200",
             "default_size": "200",
             "discount_percent": 30,
@@ -164,6 +165,7 @@
     },
     "fmx_scent_notes": {
       "type": "fmx-scent-notes",
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-4",
         "band_background": "#000000",
@@ -269,20 +271,6 @@
     },
     "fmx_reviews": {
       "type": "fmx-reviews",
-      "settings": {
-        "color_scheme": "scheme-1",
-        "heading": "Gå med i 10 000+ nöjda kunder",
-        "review_text": "4,9/5 baserat på 10 000+ recensioner",
-        "verified_text": "Verifierad köpare",
-        "layout": "grid",
-        "initial_count": 20,
-        "columns_desktop": "3",
-        "columns_mobile": "2",
-        "button_text": "Visa fler recensioner",
-        "loading_text": "Laddar recensioner...",
-        "padding_top": 80,
-        "padding_bottom": 80
-      },
       "blocks": {
         "review_BiNEhG": {
           "type": "review",
@@ -290,6 +278,7 @@
             "review_image": "shopify://shop_images/bottle_02_tilted_closeup.jpg",
             "content": "<p>\"Detta är mitt första köp och jag är såld. Jag kommer aldrig köpa parfym någon annanstans igen. Jag har aldrig hittat en inspirerad doft som verkligen luktar autentisk och konsekvent.\"</p>",
             "author": "Erik Lindström",
+            "date": "för 2 veckor sedan",
             "rating": 5,
             "show_verified_badge": false,
             "product": "bergamot-sage-cedar-50-ml"
@@ -301,6 +290,7 @@
             "review_image": "shopify://shop_images/bottle_02_closeup_alt.jpg",
             "content": "<p>\"Den bästa doften jag sniffat på väldigt länge — noterna gör mig lycklig. Den stannar i min rotation för alltid.\"</p>",
             "author": "Astrid Lindahl",
+            "date": "för 2 veckor sedan",
             "rating": 4,
             "show_verified_badge": false,
             "product": "4x-50ml-perfume-bottles"
@@ -312,6 +302,7 @@
             "review_image": "shopify://shop_images/bottle_03_angled.jpg",
             "content": "<p>\"Luktar underbart, jag blev helt förtjust.\"<br/><br/></p>",
             "author": "Gustav Berglund",
+            "date": "för 2 veckor sedan",
             "rating": 5,
             "show_verified_badge": false,
             "product": "tryscent-collection"
@@ -323,6 +314,7 @@
             "review_image": "shopify://shop_images/bottle_02_closeup_alt_25fa526a-0b24-4195-8d3f-02a50e042f35.jpg",
             "content": "<p>\"Alla tre dofter jag fick är mycket bra. De håller länge och luktar precis som de ska. Jag var bara lite missnöjd med leveranstiden — men jag har redan lagt en ny beställning, så räkna med lite väntetid. Haha!\"</p>",
             "author": "Alice Nygren",
+            "date": "för 2 veckor sedan",
             "rating": 5,
             "show_verified_badge": false,
             "product": "apple-cinnamon-sandalwood"
@@ -334,6 +326,7 @@
             "review_image": "shopify://shop_images/bottle_04_handheld_closeup.jpg",
             "content": "<p>\"Luktar väldigt gott men håller inte lika länge som man skulle vilja.\"</p>",
             "author": "Ella Lundberg",
+            "date": "för 2 veckor sedan",
             "rating": 5,
             "show_verified_badge": false,
             "product": ""
@@ -344,6 +337,7 @@
           "settings": {
             "content": "<p>\"Jag visste inte riktigt vad jag förväntade mig, men det här imponerade verkligen på mig. Luktar superfriskt och är ärligt talat väldigt nära Aventus. Den håller bra och priset är mycket bättre.\"<br/><br/></p>",
             "author": "Oscar Nyström",
+            "date": "för 2 veckor sedan",
             "rating": 4,
             "show_verified_badge": false,
             "product": "pineapple-smoke-vanilla-50-ml-1-7-fl-oz"
@@ -355,6 +349,7 @@
             "review_image": "shopify://shop_images/face_bottle_03_bottle_forward_square.jpg",
             "content": "<p>\"En av mina favoritdofter. Kom snabbt. Luktar så gott.\"</p>",
             "author": "William Söderberg",
+            "date": "för 2 veckor sedan",
             "rating": 5,
             "show_verified_badge": false,
             "product": ""
@@ -365,6 +360,7 @@
           "settings": {
             "content": "<p>\"Jag ÄLSKAR dessa parfymer!!! Varenda en jag fått luktar gudomligt. Några skulle jag till och med säga är bättre än originalet.\"</p>",
             "author": "Freja Sandström",
+            "date": "för 2 veckor sedan",
             "rating": 4,
             "show_verified_badge": false,
             "product": ""
@@ -375,6 +371,7 @@
           "settings": {
             "content": "<p>\"Till en början var jag orolig att leveransen var lite försenad, men när jag väl fick dem blev jag helt överväldigad av doften när den sätter sig är den helt enkelt fantastisk.\"</p>",
             "author": "Alexander Holmgren",
+            "date": "för 2 veckor sedan",
             "rating": 5,
             "show_verified_badge": false,
             "product": "4x-100ml-perfume-bottles"
@@ -385,6 +382,7 @@
           "settings": {
             "content": "<p>\"Perfekt och vacker. 🤩🤩🤩\"</p>",
             "author": "Maja Holmberg",
+            "date": "för 2 veckor sedan",
             "rating": 5,
             "show_verified_badge": false,
             "product": "saffron-rose-amber-50-ml-1-7-fl-oz"
@@ -395,6 +393,7 @@
           "settings": {
             "content": "<p>\"Perfekt doftande parfymer — dofterna håller väldigt länge, utmärkt kvalitet.\"</p>",
             "author": "Saga Norlund",
+            "date": "för 2 veckor sedan",
             "rating": 5,
             "show_verified_badge": false,
             "product": "6x-30ml-perfume-bottles"
@@ -406,6 +405,7 @@
             "review_image": "shopify://shop_images/bottle_02_flatlay_closeup.jpg",
             "content": "<p>\"Luktar precis som Luna Rossa Carbon, men mycket billigare. Kan knappt tro hur nära den är.\"</p>",
             "author": "Anton Sandberg",
+            "date": "för 2 veckor sedan",
             "rating": 4,
             "show_verified_badge": false,
             "product": ""
@@ -416,6 +416,7 @@
           "settings": {
             "content": "<p>\"Det är den typen av doft som får dig att känna dig samlad. Inte överväldigande — precis lagom.\"</p>",
             "author": "Lucas Ekström",
+            "date": "för 2 veckor sedan",
             "rating": 5,
             "show_verified_badge": false,
             "product": "alpha-oil"
@@ -426,6 +427,7 @@
           "settings": {
             "content": "<p>\"Fantastiskt märke och fantastiska produkter!\"</p>",
             "author": "Elsa Bergman",
+            "date": "för 2 veckor sedan",
             "rating": 5,
             "show_verified_badge": false,
             "product": "4x-50ml-perfume-bottles"
@@ -437,6 +439,7 @@
             "review_image": "shopify://shop_images/bottle_05_pair_alt.jpg",
             "content": "<p>\"Produkten kom fint förpackad. Parfymen var inte trasig, läckte inte och var i gott skick. Doften är perfekt och luktar härligt. Jag älskar den hög kvalitet.\"</p>",
             "author": "Olivia Ström",
+            "date": "för 2 veckor sedan",
             "rating": 5,
             "show_verified_badge": false,
             "product": "jasmine-cocoa-tonka"
@@ -447,6 +450,7 @@
           "settings": {
             "content": "<p>\"Jag har burit Creed Aventus i flera år, men det här är den närmaste inspirerade versionen jag hittat och till en bråkdel av priset. Kombinationen av ananas och vanilj stämmer perfekt.\"</p>",
             "author": "Viktor Lundqvist",
+            "date": "för 2 veckor sedan",
             "rating": 4,
             "show_verified_badge": false,
             "product": "pineapple-smoke-vanilla-50-ml-1-7-fl-oz"
@@ -457,6 +461,7 @@
           "settings": {
             "content": "<p>\"Produkten kom välförpackad. Parfymen var inte trasig, läckte inte och var i fint skick. Doften är perfekt och luktar inte illa. Jag älskar den, hög kvalitet.\"</p>",
             "author": "Alma Ekberg",
+            "date": "för 2 veckor sedan",
             "rating": 4,
             "show_verified_badge": false,
             "product": "azure-dreams-pure"
@@ -467,6 +472,7 @@
           "settings": {
             "content": "<p>\"Underbar doft. Långvarig. Söt och varm. Snabb leverans. Köper igen.\"</p>",
             "author": "Linnea Dahlberg",
+            "date": "för 2 veckor sedan",
             "rating": 5,
             "show_verified_badge": false,
             "product": "6x-30ml-perfume-bottles"
@@ -478,6 +484,7 @@
             "review_image": "shopify://shop_images/bottle_08_boxed_pick.jpg",
             "content": "<p>\"Jag är nöjd med TryScent. Doften liknar originalet väldigt mycket och håller bra. Förpackningen är snygg och flaskan ser fin ut. Sammantaget ett utmärkt alternativ om du vill ha en kvalitetsparfym till ett rimligt pris.\"</p>",
             "author": "Filip Åkesson",
+            "date": "för 2 veckor sedan",
             "rating": 5,
             "show_verified_badge": false,
             "product": ""
@@ -488,6 +495,7 @@
           "settings": {
             "content": "<p>\"Deras produkter håller hög kvalitet till ett mycket prisvärt pris.\"</p>",
             "author": "Ebba Forslund",
+            "date": "för 2 veckor sedan",
             "rating": 4,
             "show_verified_badge": false,
             "product": "amber-glow"
@@ -498,6 +506,7 @@
           "settings": {
             "content": "<p>\"Fantastiska dofter, fantastiska produkter, inga problem.\"<br/></p>",
             "author": "Ida Hultgren",
+            "date": "för 2 veckor sedan",
             "rating": 5,
             "show_verified_badge": false,
             "product": "azure-dreams-pure"
@@ -508,6 +517,7 @@
           "settings": {
             "content": "<p>\"Från service till produkt — upplevelsen var fenomenal. Köper gärna igen när som helst.\"</p>",
             "author": "Elin Blomberg",
+            "date": "för 2 veckor sedan",
             "rating": 5,
             "show_verified_badge": false,
             "product": ""
@@ -518,6 +528,7 @@
           "settings": {
             "content": "<p>\"Fantastisk produkt! Superprisvärt alternativ till märkesparfymer. Doften håller länge och man får verkligen valuta för pengarna.\"<br/></p>",
             "author": "Klara Söderqvist",
+            "date": "för 2 veckor sedan",
             "rating": 5,
             "show_verified_badge": false,
             "product": "bergamote-le-labo-bergamote-22"
@@ -528,6 +539,7 @@
           "settings": {
             "content": "<p>\"Doften i den här parfymen är otroligt rik och jag älskar hur vacker flaskan och dess design är. Skulle absolut använda den igen.\"<br/></p>",
             "author": "Agnes Wiklund",
+            "date": "för 2 veckor sedan",
             "rating": 5,
             "show_verified_badge": false,
             "product": "aldehydes-rose-sandalwood-50-ml-1-7-fl-oz"
@@ -538,6 +550,7 @@
           "settings": {
             "content": "<p>\"Jag gillar det! Gillar den här doften. Bra parfym.\"<br/></p>",
             "author": "Nils Wikström",
+            "date": "för 2 veckor sedan",
             "rating": 5,
             "show_verified_badge": false,
             "product": "alpha-oil"
@@ -570,7 +583,21 @@
         "review_aNPYX7",
         "review_QAPKDg",
         "review_jY4F7Y"
-      ]
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "Gå med i 10 000+ nöjda kunder",
+        "review_text": "4,9/5 baserat på 10 000+ recensioner",
+        "verified_text": "Verifierad köpare",
+        "layout": "grid",
+        "initial_count": 6,
+        "columns_desktop": "3",
+        "columns_mobile": "1",
+        "button_text": "Visa fler recensioner",
+        "loading_text": "Laddar recensioner...",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
     },
     "floating-atc": {
       "type": "floating-atc",
