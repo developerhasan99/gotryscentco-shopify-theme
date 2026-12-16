@@ -1,0 +1,86 @@
+{%- comment -%}
+  Card for the fmx product rail (sections/fmx-product-rail.liquid): snippets/fmx-grid-card.liquid on a white tile.
+  Accepts: product; atc (size chips + add to cart outside the link, assets/ts-card-atc.css + .js); section_id (with atc).
+{%- endcomment -%}
+{%- liquid
+  assign ts_atc_variant = nil
+  assign ts_atc_sizes = 0
+  if atc
+    for ts_v in product.variants
+      assign ts_t = ts_v.title | downcase | remove: ' '
+      if ts_t == '30ml' or ts_t == '50ml' or ts_t == '100ml'
+        assign ts_atc_sizes = ts_atc_sizes | plus: 1
+      endif
+      if ts_t == '50ml' and ts_v.available
+        assign ts_atc_variant = ts_v
+      endif
+    endfor
+    if ts_atc_variant == nil
+      for ts_v in product.variants
+        if ts_v.available
+          assign ts_atc_variant = ts_v
+          break
+        endif
+      endfor
+    endif
+    if ts_atc_variant == nil
+      assign ts_atc_variant = product.selected_or_first_available_variant | default: product.variants.first
+    endif
+  endif
+-%}
+{%- liquid
+  assign pc_lazy = true
+  if eager
+    assign pc_lazy = false
+  endif
+-%}
+<div class="premium pm-tile{% if atc %} ts-atc-item{% endif %}">
+  {%- render 'fmx-grid-card', product: product, lazy: pc_lazy, atc_variant: ts_atc_variant, atc_sizes: ts_atc_sizes -%}
+  {%- if atc -%}
+    {%- assign ts_atc_form_id = 'ts-card-atc-' | append: section_id | append: '-' | append: product.id -%}
+    <product-form class="ts-card-atc" data-section-id="{{ section_id }}">
+      {%- form 'product', product, id: ts_atc_form_id, class: 'ts-card-atc__form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+        <input type="hidden" name="id" value="{{ ts_atc_variant.id }}">
+        <input type="hidden" name="quantity" value="1">
+        {%- if ts_atc_sizes > 1 -%}
+          <div class="ts-card-atc__sizes" role="radiogroup" aria-label="{{ product.title | escape }}">
+            {%- assign ts_order = '100ml,50ml,30ml' | split: ',' -%}
+            {%- for ts_size in ts_order -%}
+              {%- for ts_v in product.variants -%}
+                {%- assign ts_t = ts_v.title | downcase | remove: ' ' -%}
+                {%- if ts_t == ts_size -%}
+                  <button
+                    type="button"
+                    class="ts-card-atc__size{% if ts_v.id == ts_atc_variant.id %} is-active{% endif %}"
+                    role="radio"
+                    aria-checked="{% if ts_v.id == ts_atc_variant.id %}true{% else %}false{% endif %}"
+                    data-variant-id="{{ ts_v.id }}"
+                    data-price="{{ ts_v.price | money | escape }}"
+                    data-compare="{% if ts_v.compare_at_price > ts_v.price %}{{ ts_v.compare_at_price | money | escape }}{% endif %}"
+                    {% unless ts_v.available %}disabled{% endunless %}>
+                    {{- ts_size | remove: 'ml' }} ml
+                  </button>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+        <button
+          type="submit"
+          name="add"
+          class="ts-card-atc__btn"
+          data-add-label="{{ 'products.product.add_to_cart' | t | escape }}"
+          {% unless ts_atc_variant.available %}disabled aria-disabled="true"{% endunless %}
+          aria-label="{{ 'products.product.add_to_cart' | t | escape }}: {{ product.title | escape }}">
+          <span>
+            {%- if ts_atc_variant.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+          </span>
+          {%- render 'loading-spinner' -%}
+        </button>
+        <div class="product-form__error-message-wrapper ts-card-atc__error" role="alert" hidden>
+          <span class="product-form__error-message"></span>
+        </div>
+      {%- endform -%}
+    </product-form>
+  {%- endif -%}
+</div>

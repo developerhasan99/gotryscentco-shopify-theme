@@ -21,6 +21,7 @@
   Accepts (optional):
   - delivery_text: replaces the delivery tile's text
   - guarantee_text: replaces the guarantee tile's text
+  - hide_carrier: true leaves the PostNord tile out
 
   Usage:
   {% render 'fmx-shipping-badges', product: product %}
@@ -94,6 +95,7 @@
       </span>
       <span class="fmx-shipping-badges__text">{{ badge_delivery }}</span>
     </div>
+    {%- unless hide_carrier -%}
     <div class="fmx-shipping-badges__item">
       <span class="fmx-shipping-badges__media">
         <span class="fmx-shipping-badges__carrier">
@@ -102,6 +104,7 @@
       </span>
       <span class="fmx-shipping-badges__text">{{ badge_carrier }}</span>
     </div>
+    {%- endunless -%}
     <div class="fmx-shipping-badges__item">
       <span class="fmx-shipping-badges__media">
         <img
