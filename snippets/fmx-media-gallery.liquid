@@ -3,9 +3,9 @@
   thumbnails in a 52px column on the right below 990px, in a row under the photo from 990px.
   Swiper 11 is loaded by layout/theme.liquid. Styles: assets/fmx-pdp.css (.premium .pm-pdp .pm-gallery...).
 
-  Order: custom.fm_images, the product's own photos, then the two marketing images set on the section.
-  The perfume ads (metaobject marketing_images) are never used here. Products tagged 'own_gallery' show
-  only their own images; tag 'local_image' picks the photo whose alt is bundle_<country> (fallback bundle_usd).
+  Order: custom.fm_images, the product's own photos, then the images of the one marketing_images entry
+  set on the section (by ID, so the other entries, the perfume ads, stay off this page). Products tagged
+  'own_gallery' show only their own images; tag 'local_image' picks the photo whose alt is bundle_<country> (fallback bundle_usd).
 
   Usage: {% render 'fmx-media-gallery' %}
 {% endcomment %}
@@ -14,11 +14,17 @@
 {% endif %}
 
 {% liquid
-  # Section settings read by both loops below
-  assign mi_keys = 'marketing_image_1,marketing_image_2' | split: ','
-  if product.tags contains 'own_gallery'
-    assign mi_keys = '' | split: ','
-  endif
+  assign marketing_images = nil
+  assign mi_entry_id = section.settings.marketing_entry_id | strip
+  unless mi_entry_id == blank or product.tags contains 'own_gallery'
+    for mi_entry in shop.metaobjects.marketing_images.values
+      assign mi_id = mi_entry.system.id | append: '' | split: '/' | last
+      if mi_id == mi_entry_id
+        assign marketing_images = mi_entry.images.value
+        break
+      endif
+    endfor
+  endunless
 
   assign gid = section.id | default: product.id
 
@@ -112,8 +118,7 @@
               class="{{ slide_class }}">
           {%- endif -%}
         {%- endfor -%}
-        {%- for mi_key in mi_keys -%}
-          {%- assign image = section.settings[mi_key] -%}
+        {%- for image in marketing_images -%}
           {%- if image != blank -%}
             {%- assign slide_index = slide_index | plus: 1 -%}
             <img
@@ -178,8 +183,7 @@
               class="{{ thumb_class }}">
           {%- endif -%}
         {%- endfor -%}
-        {%- for mi_key in mi_keys -%}
-          {%- assign image = section.settings[mi_key] -%}
+        {%- for image in marketing_images -%}
           {%- if image != blank -%}
             <img
               id="slider-thumbnail-marketing-{{ forloop.index }}"
