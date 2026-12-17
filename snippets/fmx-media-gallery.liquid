@@ -20,12 +20,18 @@
 {% endif %}
 
 {% liquid
-  # Products tagged 'own_gallery' (and the shower gel template) show only their own images, no marketing images
-  unless product.tags contains 'own_gallery' or product.template_suffix == 'tsr-fm-utique-shower-gel'
-    assign marketing_images = shop.metaobjects['marketing_images']['swedish'].images.value
-    assign fi_marketing_images = shop.metaobjects['marketing_images']['finnish'].images.value
-    assign da_marketing_images = shop.metaobjects['marketing_images']['danish'].images.value
-    assign no_marketing_images = shop.metaobjects['marketing_images']['norwegian'].images.value
+  # Shower gels read their own metaobject shower_gel_marketing_images (entries: swedish, finnish, danish, norwegian),
+  # so the perfume ads never show on them; until it exists only the product photos show.
+  # Products tagged 'own_gallery' show only their own images.
+  assign mi_type = 'marketing_images'
+  if product.template_suffix == 'tsr-fm-utique-shower-gel'
+    assign mi_type = 'shower_gel_marketing_images'
+  endif
+  unless product.tags contains 'own_gallery'
+    assign marketing_images = shop.metaobjects[mi_type]['swedish'].images.value
+    assign fi_marketing_images = shop.metaobjects[mi_type]['finnish'].images.value
+    assign da_marketing_images = shop.metaobjects[mi_type]['danish'].images.value
+    assign no_marketing_images = shop.metaobjects[mi_type]['norwegian'].images.value
     # F-50: Weglot is gone, so pick the Danish/Finnish marketing images on the server by Shopify locale.
     case request.locale.iso_code
       when 'da'
@@ -35,6 +41,10 @@
       when 'fi'
         if fi_marketing_images != blank
           assign marketing_images = fi_marketing_images
+        endif
+      when 'no', 'nb'
+        if mi_type == 'shower_gel_marketing_images' and no_marketing_images != blank
+          assign marketing_images = no_marketing_images
         endif
     endcase
   endunless
@@ -47,7 +57,7 @@
 
   # Which product images make the gallery: the first image, the visitor's currency bundle image, or the USD bundle image
   assign image_mode = 'first'
-  # The shower gel template has no marketing images, so it shows every product photo
+  # The shower gel template shows every product photo
   if product.template_suffix == 'tsr-fm-utique-shower-gel'
     assign image_mode = 'all'
   endif

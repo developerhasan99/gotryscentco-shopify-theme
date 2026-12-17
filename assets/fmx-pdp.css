@@ -119,7 +119,45 @@
   z-index: 3;
   border-radius: 2px;
   box-shadow: var(--pm-shadow-sm);
-  cursor: default;
+  cursor: help;
+}
+
+/* Explanation of the badge: hidden until hover, tap or keyboard focus. Resets the badge's caps and nowrap. */
+.premium .pm-pdp .doftmatch-tooltip__content {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 4;
+  display: none;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 220px;
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: var(--pm-ink);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+  white-space: normal;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.premium .pm-pdp .doftmatch-tooltip__content::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 10px;
+  border: 5px solid transparent;
+  border-bottom-color: var(--pm-ink);
+}
+
+.premium .pm-pdp .doftmatch-tooltip:hover .doftmatch-tooltip__content,
+.premium .pm-pdp .doftmatch-tooltip:focus .doftmatch-tooltip__content {
+  display: block;
 }
 
 /* Below 990: thumbnails in a column right of the main image (Thomson Carter pattern), 52px squares,

@@ -1,0 +1,106 @@
+{% comment %}
+  Standard buy box of sections/fmx-main-product.liquid, shown when the "Quantity breaker" block has its switch off:
+  size buttons (only with more than one variant), subtotal, add to cart, payment icons, badges.
+  The automatic discount is not shown here; Shopify still applies it in the cart.
+
+  Params:
+  - default_size: size preselected, matched against the variant title, e.g. '200'
+{% endcomment %}
+{% liquid
+  assign product_form_id = 'product-form-' | append: section.id
+  assign selected_variant = product.selected_or_first_available_variant
+  assign bb_default = default_size | default: '' | strip
+  if bb_default != blank and product.selected_variant == blank
+    for variant in product.variants
+      if variant.title contains bb_default and variant.available
+        assign selected_variant = variant
+        break
+      endif
+    endfor
+  endif
+%}
+
+{% unless product.available %}
+  {% render 'sold-out-alternative', product: product %}
+{% else %}
+  {%- if product.variants.size > 1 -%}
+    <div class="pm-size-head">
+      <h2 class="pm-eyebrow pm-size-head__label" id="fmx-size-label-{{ section.id }}">{{ 'ts_l10n.valj_storlek' | t }}</h2>
+    </div>
+    <div class="pm-sizes" id="variant-selector" role="group" aria-labelledby="fmx-size-label-{{ section.id }}">
+      {%- for variant in product.variants -%}
+        <button
+          type="button"
+          class="variant-button pm-size{% if variant.id == selected_variant.id %} is-selected{% endif %}"
+          aria-pressed="{% if variant.id == selected_variant.id %}true{% else %}false{% endif %}"
+          {% unless variant.available %}aria-disabled="true" title="{{ 'products.product.sold_out' | t | escape }}"{% endunless %}
+          data-variant-id="{{ variant.id }}"
+          data-price="{{ variant.price | money | escape }}"
+          data-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | escape }}{% endif %}">
+          <span class="pm-size__title">{{ variant.title }}</span>
+        </button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  <product-form
+    class="product-form fmx-product-form"
+    data-hide-errors="{{ gift_card_recipient_feature_active }}"
+    data-section-id="{{ section.id }}">
+    {%- form 'product', product, id: product_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+      <input type="hidden" name="id" id="product-variant-id" value="{{ selected_variant.id }}" class="product-variant-id">
+      <div class="pm-subtotal">
+        <span>{{ 'ts_l10n.f62_delsumma' | t }}</span>
+        <span class="fmx-subtotal__price" id="product-price" role="status">
+          <span class="compare-price pm-subtotal__compare"{% unless selected_variant.compare_at_price > selected_variant.price %} style="display: none;"{% endunless %}>{{ selected_variant.compare_at_price | money }}</span>
+          <span class="current-price pm-subtotal__value">{{ selected_variant.price | money }}</span>
+        </span>
+      </div>
+      <button
+        type="submit"
+        name="add"
+        value="1"
+        class="atc-button cta_product_from_submit_btn button button--full-width button--primary pm-btn pm-btn--primary pm-atc"
+        aria-label="{{ 'products.product.add_to_cart' | t }}"
+        {% unless selected_variant.available %}disabled="disabled"{% endunless %}>
+        <span class="fmx-atc__label">{{ 'products.product.add_to_cart' | t }}</span>
+        {%- render 'loading-spinner' -%}
+      </button>
+      <div class="product-form__error-message-wrapper fmx-atc__error" role="alert" hidden>
+        <span class="svg-wrapper">{{- 'icon-error.svg' | inline_asset_content -}}</span>
+        <span class="product-form__error-message"></span>
+      </div>
+    {%- endform -%}
+  </product-form>
+
+  {%- if product.variants.size > 1 -%}
+    <script>
+      (function () {
+        var buttons = document.querySelectorAll('#variant-selector .variant-button');
+        var input = document.getElementById('product-variant-id');
+        buttons.forEach(function (button) {
+          button.addEventListener('click', function () {
+            if (button.getAttribute('aria-disabled') === 'true') return;
+            input.value = button.dataset.variantId;
+            document.querySelector('.atc-button').disabled = false;
+            buttons.forEach(function (b) {
+              b.classList.toggle('is-selected', b === button);
+              b.setAttribute('aria-pressed', b === button ? 'true' : 'false');
+            });
+            // Also the price in the sticky add to cart bar (sections/floating-atc.liquid)
+            document.querySelectorAll('.current-price').forEach(function (el) { el.innerHTML = button.dataset.price; });
+            var compare = document.querySelector('#product-price .compare-price');
+            compare.innerHTML = button.dataset.compare;
+            compare.style.display = button.dataset.compare ? '' : 'none';
+          });
+        });
+      })();
+    </script>
+  {%- endif -%}
+{% endunless %}
+
+{% render 'fmx-payment-icons' %}
+
+{%- capture bb_delivery -%}{{ 'ts_l10n.levereras_till' | t }} <span class="shipping_location">{{ localization.country.name }}</span> {{ 'ts_l10n.qb_delivery_days' | t }}{%- endcapture -%}
+{%- assign bb_guarantee = 'ts_l10n.qb_guarantee' | t -%}
+{% render 'fmx-shipping-badges', product: product, delivery_text: bb_delivery, guarantee_text: bb_guarantee, hide_carrier: true %}
