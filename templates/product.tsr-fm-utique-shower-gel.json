@@ -78,6 +78,8 @@
         "fmx_font_body": "figtree_n4",
         "fmx_font_heading": "figtree_n8",
         "enable_sticky_info": true,
+        "marketing_image_1": "shopify://shop_images/utique-shower-gel-why.png",
+        "marketing_image_2": "shopify://shop_images/utique-shower-gel-notes.png",
         "color_scheme": "scheme-1",
         "media_size": "large",
         "constrain_to_viewport": true,

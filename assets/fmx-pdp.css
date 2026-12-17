@@ -214,14 +214,7 @@
     left: 16px;
   }
 
-  /* Thomson Carter desktop gallery: one square image, counter + arrows bar, 98px thumbnail row */
-  .premium .pm-pdp .pm-gallery__bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 16px;
-  }
-
+  /* Desktop gallery: one square image, 98px thumbnail row */
   .premium .pm-pdp .pm-gallery__side {
     margin-top: 16px;
   }
@@ -236,24 +229,11 @@
   }
 }
 
-@media (max-width: 989px) {
-  .premium .pm-pdp .pm-gallery__bar {
-    display: none;
-  }
-}
-
-.premium .pm-pdp .pm-gallery__count {
-  font-size: 14px;
-  color: var(--pm-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.premium .pm-pdp .pm-gallery__arrows {
-  display: flex;
-  gap: 8px;
-}
-
+/* Arrows on the photo, at every width */
 .premium .pm-pdp .pm-gallery__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -261,9 +241,25 @@
   height: 40px;
   padding: 0;
   border: 0;
-  background: transparent;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: var(--pm-shadow-sm);
   color: var(--pm-ink);
   cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.premium .pm-pdp .pm-gallery__arrow--prev {
+  left: 12px;
+}
+
+.premium .pm-pdp .pm-gallery__arrow--next {
+  right: 12px;
+}
+
+/* A single photo has nothing to scroll to */
+.premium .pm-pdp .pm-gallery__arrow.swiper-button-lock {
+  display: none;
 }
 
 .premium .pm-pdp .pm-gallery__arrow.swiper-button-disabled {
