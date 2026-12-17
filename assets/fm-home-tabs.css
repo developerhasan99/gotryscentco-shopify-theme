@@ -1,0 +1,174 @@
+/* fm-home-tabs.css: sections/fm-home-tabs.liquid. Centred heading, tab row, 2 / 3-4 column grid on a light band,
+   "show all" button. Tokens and buttons come from pm-base.css (site-wide). The cards are snippets/product-card.liquid
+   and bring their own frame. Mobile-first: base = 375, then 750 / 990. */
+
+.fm-tabs {
+  background: var(--fm-tabs-bg, var(--pm-surface));
+  color: var(--pm-ink);
+}
+
+/* 1. Heading + subline */
+.premium .fm-tabs__heading {
+  margin: 0 0 8px;
+  color: var(--pm-ink);
+  font-size: var(--pm-fs-title);
+  line-height: var(--pm-lh-title);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.premium .fm-tabs__sub {
+  margin: 0 auto 20px;
+  max-width: 520px;
+  color: var(--pm-muted);
+  font-size: var(--pm-fs-body);
+  line-height: var(--pm-lh-body);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* 2. Tab row: uppercase muted tabs on a hairline, the open tab in ink with a 2px underline that overlaps it by 1px.
+   The list is at least 100% wide and grows to its content, so on phones the row scrolls from the first tab. */
+.premium .fm-tabs__bar {
+  margin: 0 0 24px;
+}
+
+.premium .fm-tabs__scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.premium .fm-tabs__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.premium .fm-tabs__list {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 24px;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--pm-line);
+  white-space: nowrap;
+}
+
+.premium .fm-tabs__tab {
+  flex: none;
+  box-sizing: border-box;
+  margin: 0 0 -1px;
+  padding: 0 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--pm-muted);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  scroll-snap-align: start;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: color var(--pm-dur) var(--pm-ease), border-color var(--pm-dur) var(--pm-ease);
+}
+
+.premium .fm-tabs__tab:hover {
+  color: var(--pm-ink);
+}
+
+.premium .fm-tabs__tab[aria-selected="true"] {
+  color: var(--pm-ink);
+  border-bottom-color: var(--pm-ink);
+}
+
+.premium .fm-tabs__tab:focus-visible {
+  outline: 2px solid var(--pm-ink);
+  outline-offset: -2px;
+}
+
+/* 3. Grid: 2 columns on phones, 4 from 750 (magicperfume.co breakpoint) */
+.fm-tabs__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fm-tabs__item {
+  min-width: 0;
+  margin: 0;
+}
+
+.fm-tabs__note {
+  text-align: center;
+}
+
+/* 4. Show all */
+.fm-tabs__more {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.premium.fm-tabs__more .pm-btn {
+  min-width: 180px;
+}
+
+@media screen and (min-width: 750px) {
+  .premium .fm-tabs__sub {
+    margin-bottom: 28px;
+  }
+
+  .fm-tabs__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  /* 6 products per tab: two rows of 3 instead of a row of 4 plus 2 leftovers */
+  .fm-tabs__grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .fm-tabs__more {
+    margin-top: 40px;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .premium .fm-tabs__bar {
+    margin-bottom: 32px;
+  }
+
+  .premium .fm-tabs__list {
+    gap: 32px;
+  }
+
+  .premium .fm-tabs__tab {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .fm-tabs__grid {
+    gap: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .premium .fm-tabs__tab {
+    transition: none;
+  }
+}

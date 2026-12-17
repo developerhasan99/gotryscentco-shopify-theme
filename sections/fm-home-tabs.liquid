@@ -1,0 +1,260 @@
+{%- comment -%}
+  Homepage product grid with tabs (port of the tryscent.co "FM product tabs" section): centred heading + subline,
+  a row of uppercase tabs on a hairline with the open one underlined, one product grid per tab, "Visa alla" below.
+  Tabs are blocks: title + collection. A tab whose collection is missing or empty is left out on the storefront and
+  kept in the theme editor.
+  Cards: snippets/product-card.liquid, the same card as the other homepage product rows. Only the heading, the tab row
+  and the "Visa alla" button sit in a .premium wrapper (pm-base.css), so those rules never restyle the cards.
+  Styles: assets/fm-home-tabs.css.
+{%- endcomment -%}
+{{ 'fm-home-tabs.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  # 4 / 8 / 12 products fill rows of 4; 6 fills two rows of 3 instead of a row of 4 plus 2 leftovers
+  assign fm_per_tab = section.settings.products_per_tab
+  assign fm_mod4 = fm_per_tab | modulo: 4
+  assign fm_mod3 = fm_per_tab | modulo: 3
+  assign fm_grid_mod = ''
+  if fm_mod4 != 0 and fm_mod3 == 0
+    assign fm_grid_mod = ' fm-tabs__grid--3'
+  endif
+
+  assign fm_tab_count = 0
+  assign fm_first_id = ''
+  assign fm_shown_ids = ','
+  for block in section.blocks
+    if request.design_mode or block.settings.collection.products_count > 0
+      assign fm_tab_count = fm_tab_count | plus: 1
+      assign fm_shown_ids = fm_shown_ids | append: block.id | append: ','
+      if fm_first_id == ''
+        assign fm_first_id = block.id
+      endif
+    endif
+  endfor
+-%}
+
+{%- if fm_tab_count > 0 -%}
+<div
+  id="FmHomeTabs-{{ section.id }}"
+  class="fm-tabs section-{{ section.id }}-padding"
+  style="--fm-tabs-bg: {{ section.settings.background_color }};"
+>
+  <div class="page-width">
+    <div class="premium">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="fm-tabs__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    {%- comment -%} One line per tab: the tab's own description, or the section subheading when it is empty. The tab script shows the open tab's line. {%- endcomment -%}
+    {%- for block in section.blocks -%}
+      {%- assign fm_key = block.id | prepend: ',' | append: ',' -%}
+      {%- unless fm_shown_ids contains fm_key -%}{%- continue -%}{%- endunless -%}
+      {%- assign fm_desc = block.settings.description | strip | default: section.settings.subheading -%}
+      {%- if fm_desc != blank -%}
+        <p class="fm-tabs__sub" data-fm-tab-desc="{{ block.id }}"{% unless block.id == fm_first_id %} hidden{% endunless %}>
+          {{- fm_desc | escape | newline_to_br -}}
+        </p>
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if fm_tab_count > 1 -%}
+      <div class="fm-tabs__bar">
+        <div class="fm-tabs__scroll">
+          <div class="fm-tabs__list" role="tablist">
+        {%- for block in section.blocks -%}
+          {%- assign fm_key = block.id | prepend: ',' | append: ',' -%}
+          {%- unless fm_shown_ids contains fm_key -%}{%- continue -%}{%- endunless -%}
+          <button
+            type="button"
+            role="tab"
+            class="fm-tabs__tab"
+            id="FmHomeTabs-{{ section.id }}-tab-{{ block.id }}"
+            aria-controls="FmHomeTabs-{{ section.id }}-panel-{{ block.id }}"
+            aria-selected="{% if block.id == fm_first_id %}true{% else %}false{% endif %}"
+            data-fm-tab="{{ block.id }}"
+            {{ block.shopify_attributes }}
+          >
+            {{- block.settings.tab_title | escape -}}
+          </button>
+        {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+    </div>
+
+    {%- for block in section.blocks -%}
+      {%- assign fm_key = block.id | prepend: ',' | append: ',' -%}
+      {%- unless fm_shown_ids contains fm_key -%}{%- continue -%}{%- endunless -%}
+      {%- assign tab_collection = block.settings.collection -%}
+      <div
+        class="fm-tabs__panel"
+        role="tabpanel"
+        id="FmHomeTabs-{{ section.id }}-panel-{{ block.id }}"
+        aria-labelledby="FmHomeTabs-{{ section.id }}-tab-{{ block.id }}"
+        {% unless block.id == fm_first_id %}hidden{% endunless %}
+      >
+        {%- if tab_collection != blank and tab_collection.products_count > 0 -%}
+          <ul class="fm-tabs__grid{{ fm_grid_mod }}" role="list">
+            {%- for product in tab_collection.products limit: section.settings.products_per_tab -%}
+              <li class="fm-tabs__item">
+                {%- render 'product-card', product: product -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+          {%- if block.settings.button_text != blank -%}
+            <div class="premium fm-tabs__more">
+              <a href="{{ tab_collection.url }}" class="pm-btn pm-btn--secondary">{{ block.settings.button_text | escape }}</a>
+            </div>
+          {%- endif -%}
+        {%- elsif request.design_mode -%}
+          <p class="fm-tabs__note">Pick a collection with products for this tab. It is hidden in the store until then.</p>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+<script>
+  (function () {
+    function initFmTabs(root) {
+      if (!root || root.dataset.fmTabsReady) return;
+      root.dataset.fmTabsReady = '1';
+      var tabs = root.querySelectorAll('.fm-tabs__tab');
+      var panels = root.querySelectorAll('.fm-tabs__panel');
+      var descs = root.querySelectorAll('[data-fm-tab-desc]');
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (other, j) {
+            other.setAttribute('aria-selected', j === i ? 'true' : 'false');
+            if (panels[j]) panels[j].hidden = j !== i;
+          });
+          descs.forEach(function (desc) {
+            desc.hidden = desc.getAttribute('data-fm-tab-desc') !== tab.getAttribute('data-fm-tab');
+          });
+          // Phones: bring a half-hidden tab fully into the row (moves the row only, never the page)
+          var row = tab.closest('.fm-tabs__scroll');
+          if (row) row.scrollLeft += tab.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - tab.offsetWidth) / 2;
+        });
+      });
+    }
+    initFmTabs(document.getElementById('FmHomeTabs-{{ section.id }}'));
+    document.addEventListener('shopify:section:load', function (event) {
+      initFmTabs(event.target.querySelector('.fm-tabs'));
+    });
+    // Theme editor: clicking a tab block in the sidebar opens that tab
+    document.addEventListener('shopify:block:select', function (event) {
+      if (event.target.classList.contains('fm-tabs__tab')) event.target.click();
+    });
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "FM product tabs",
+    "class": "fm-tabs-section",
+    "settings": [
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "En doft för varje humör"
+      },
+      {
+        "type": "text",
+        "id": "subheading",
+        "label": "Subheading",
+        "default": "Välj en doftriktning och upptäck dofter som passar dig."
+      },
+      {
+        "type": "range",
+        "id": "products_per_tab",
+        "label": "Products per tab",
+        "info": "4, 8 and 12 show in rows of 4 on desktop; 6 shows as 2 rows of 3. Phones always show 2 per row.",
+        "min": 4,
+        "max": 12,
+        "step": 2,
+        "default": 4
+      },
+      {
+        "type": "color",
+        "id": "background_color",
+        "label": "Background color",
+        "default": "#f6f6f6"
+      },
+      {
+        "type": "range",
+        "id": "padding_top",
+        "label": "Padding top",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "default": 48
+      },
+      {
+        "type": "range",
+        "id": "padding_bottom",
+        "label": "Padding bottom",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "default": 64
+      }
+    ],
+    "blocks": [
+      {
+        "type": "collection",
+        "name": "Tab",
+        "settings": [
+          {
+            "type": "text",
+            "id": "tab_title",
+            "label": "Tab title",
+            "default": "Bästsäljare"
+          },
+          {
+            "type": "collection",
+            "id": "collection",
+            "label": "Collection"
+          },
+          {
+            "type": "textarea",
+            "id": "description",
+            "label": "Description under heading",
+            "info": "Shown under the section heading while this tab is open. Empty = the section subheading."
+          },
+          {
+            "type": "text",
+            "id": "button_text",
+            "label": "Button text",
+            "default": "Visa alla"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "FM product tabs",
+        "blocks": [
+          { "type": "collection", "settings": { "tab_title": "Bästsäljare" } },
+          { "type": "collection", "settings": { "tab_title": "Nya dofter" } }
+        ]
+      }
+    ]
+  }
+{% endschema %}
