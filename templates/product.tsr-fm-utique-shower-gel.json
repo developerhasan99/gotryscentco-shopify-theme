@@ -22,6 +22,17 @@
           "type": "title",
           "settings": {}
         },
+        "ph_badges_1": {
+          "type": "ph_badges",
+          "settings": {
+            "icon_1": "flame",
+            "chip_1": "Feromoninfunderad",
+            "icon_2": "layers",
+            "chip_2": "Matchar UTIQUE-parfymen",
+            "icon_3": "leaf",
+            "chip_3": "Vegansk"
+          }
+        },
         "inspired_by_CYaPpm": {
           "type": "inspired_by",
           "settings": {}
@@ -50,17 +61,6 @@
             "discount_percent": 30,
             "discount_min_qty": 2,
             "discount_ends": "2026-12-18T23:59:59+01:00"
-          }
-        },
-        "ph_badges_1": {
-          "type": "ph_badges",
-          "settings": {
-            "icon_1": "flame",
-            "chip_1": "Feromoninfunderad",
-            "icon_2": "layers",
-            "chip_2": "Matchar UTIQUE-parfymen",
-            "icon_3": "leaf",
-            "chip_3": "Vegansk"
           }
         }
       },
@@ -92,127 +92,169 @@
         "padding_bottom": 56
       }
     },
-    "fmx_product_rail": {
-      "type": "fmx-product-rail",
-      "settings": {
-        "heading": "Upptäck våra nya dofter",
-        "collection": "new",
-        "products_count": 10,
-        "color_scheme": "scheme-1",
-        "padding_top": 16,
-        "padding_bottom": 80
-      }
-    },
-    "fmx_faq": {
-      "type": "fmx-faq",
+    "ph_benefits": {
+      "type": "ph-benefits",
       "blocks": {
-        "collapsible_row_1": {
-          "type": "collapsible_row",
+        "ph_benefit_1": {
+          "type": "benefit",
           "settings": {
-            "heading": "Vad gör UTIQUE-duschgelen speciell?",
-            "row_content": "<p>UTIQUE-duschgelen förvandlar din duschritual till en fascinerande upplevelse som skämmer bort dina sinnen. Tack vare innovativa ingredienser förbättrar den hudens kondition och gör huden silkeslen, omsluten av förföriska doftkompositioner med en lugnande effekt.</p><p>Resultatet? Du känner dig helt avslappnad. Unna dig en stund av oförglömlig njutning med den lyxiga UTIQUE-duschgelen.</p>"
+            "icon": "flame",
+            "title": "Feromoninfunderad",
+            "text": "Feromoner i formulan ger doften en extra dimension."
           }
         },
-        "collapsible_row_2": {
-          "type": "collapsible_row",
+        "ph_benefit_2": {
+          "type": "benefit",
           "settings": {
-            "heading": "Vad är Biohydration Plus™?",
-            "row_content": "<p>Biohydration Plus™ är en innovativ sammansättning som är speciellt utvald för FM World. Den bidrar till att förbättra hudens kondition och ger en behaglig känsla av återfuktning.</p><p>Formulan rengör skonsamt och torkar inte ut huden, så att huden känns mjuk och silkeslen efter varje dusch.</p>"
+            "icon": "layers",
+            "title": "Samma doft som parfymen",
+            "text": "Samma doftkomposition som UTIQUE-parfymen."
           }
         },
-        "collapsible_row_3": {
-          "type": "collapsible_row",
+        "ph_benefit_3": {
+          "type": "benefit",
           "settings": {
-            "heading": "Kan jag använda den tillsammans med min parfym?",
-            "row_content": "<p>Ja! UTIQUE-duschgelen är utvecklad med samma förfinade doftkompositioner som UTIQUE-parfymerna. Använd duschgelen som första steg i din doftlayering för att förstärka och förlänga doften under dagen.</p>"
+            "icon": "drop",
+            "title": "Biohydration Plus™",
+            "text": "Rengör skonsamt och torkar inte ut huden."
           }
         },
-        "collapsible_row_4": {
-          "type": "collapsible_row",
+        "ph_benefit_4": {
+          "type": "benefit",
           "settings": {
-            "heading": "Hur länge håller doften efter duschen?",
-            "row_content": "<p>Duschgelen lämnar en fascinerande och avkopplande doft på huden. Hur länge doften sitter kvar varierar med hudtyp och hur mycket du använder. För bästa resultat torkar du huden försiktigt och kompletterar gärna med din favoritparfym.</p>"
-          }
-        },
-        "collapsible_row_5": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "Är era duschgeler veganska och djurförsöksfria?",
-            "row_content": "<p>Ja. Våra duschgeler är <strong>veganska</strong> och <strong>djurförsöksfria</strong>.</p>"
-          }
-        },
-        "collapsible_row_6": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "Kan jag returnera om jag inte gillar doften?",
-            "row_content": "<p>Ja, du har 14 dagars ångerrätt. Vi har dessutom en 60 dagars doftgaranti: passar doften inte kan du få tillgodohavande eller byta till en annan doft. Vid doftbyte betalar du bara frakten. Garantin gäller en gång per kund och ger inte pengar tillbaka. Alla villkor finns i vår <a href=\"/policies/refund-policy\">återbetalningspolicy</a>.</p>"
-          }
-        },
-        "collapsible_row_7": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "Hur lång är leveranstiden?",
-            "row_content": "<p>Vi behandlar din beställning inom 1–2 arbetsdagar. Därefter tar leveransen 3–5 arbetsdagar. Vi skickar till Sverige, Danmark och Finland.</p>"
-          }
-        },
-        "ph_faq_1": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "Vad betyder feromoninfunderad?",
-            "row_content": "<p>Formulan innehåller feromoner som en del av doftupplevelsen. Du använder duschgelen precis som vanligt, och doften följer med dig när du kliver ur duschen.</p>"
-          }
-        },
-        "ph_faq_2": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "Kommer andra att märka skillnad?",
-            "row_content": "<p>Det första som märks är doften. Hur den upplevs varierar från person till person, så vi lovar ingen särskild effekt. Vill du att doften ska hålla längre, avsluta med UTIQUE-parfymen i samma doft.</p>"
+            "icon": "leaf",
+            "title": "Vegansk formula",
+            "text": "Vegansk och djurförsöksfri."
           }
         }
       },
       "block_order": [
-        "ph_faq_1",
-        "ph_faq_2",
-        "collapsible_row_1",
-        "collapsible_row_2",
-        "collapsible_row_3",
-        "collapsible_row_4",
-        "collapsible_row_5",
-        "collapsible_row_6",
-        "collapsible_row_7"
+        "ph_benefit_1",
+        "ph_benefit_2",
+        "ph_benefit_3",
+        "ph_benefit_4"
       ],
       "settings": {
-        "caption": "",
-        "heading": "Vanliga frågor",
-        "heading_alignment": "center",
-        "closing_text": "",
-        "color_scheme": "scheme-1",
-        "open_first_collapsible_row": false,
+        "eyebrow": "Feromoninfunderad duschgel",
+        "heading_1": "Feromoner i formulan.",
+        "heading_2": "Gjord för att märkas.",
+        "text": "",
+        "image": "shopify://shop_images/utique-pheromone-mood-1_47b3284e-b72a-4a0b-aebf-6b10d4e7db2a.png",
+        "badge_top": "Med",
+        "badge_main": "Feromoner",
+        "badge_bottom": "i formulan",
         "padding_top": 96,
-        "padding_bottom": 80
+        "padding_bottom": 96
       }
     },
-    "fmx_scent_notes": {
-      "type": "fmx-scent-notes",
-      "disabled": true,
+    "ph_duo": {
+      "type": "ph-duo",
+      "blocks": {
+        "ph_item_1": {
+          "type": "item",
+          "settings": {
+            "icon": "sparkle",
+            "text": "Sammetslent skum"
+          }
+        },
+        "ph_item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "drop",
+            "text": "Torkar inte ut huden"
+          }
+        },
+        "ph_item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "leaf",
+            "text": "Vegansk & djurförsöksfri"
+          }
+        },
+        "ph_step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Löddra in.",
+            "text": "Massera in en liten mängd på blöt hud."
+          }
+        },
+        "ph_step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Skölj och klappa torrt.",
+            "text": "Gnid inte, så stannar doften kvar."
+          }
+        },
+        "ph_step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Avsluta med parfymen.",
+            "text": "Samma doft i parfymform."
+          }
+        }
+      },
+      "block_order": [
+        "ph_item_1",
+        "ph_item_2",
+        "ph_item_3",
+        "ph_step_1",
+        "ph_step_2",
+        "ph_step_3"
+      ],
       "settings": {
-        "color_scheme": "scheme-4",
-        "band_background": "#000000",
-        "heading": "Doftnoter",
-        "label_top": "Topp",
-        "label_heart": "Hjärta",
-        "label_base": "Bas",
-        "show_attributes": true,
-        "label_family": "Doftfamilj",
-        "label_occasion": "Tillfälle",
-        "label_season": "Säsong",
-        "padding_top": 80,
-        "padding_bottom": 80
+        "background": "white",
+        "media_right": false,
+        "eyebrow": "Känslan i duschen",
+        "heading_1": "Sammetslent skum.",
+        "heading_2": "Silkeslen hud.",
+        "text": "",
+        "image": "shopify://shop_images/utique-lather-1_40508a58-94e3-4512-a18f-34051c84fa35.png",
+        "use_product_image": true,
+        "steps_title": "Så använder du den",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "ph_layering": {
+      "type": "ph-layering",
+      "settings": {
+        "background": "cream",
+        "eyebrow": "Doftlayering",
+        "heading_1": "Duschgel först, parfym ovanpå.",
+        "heading_2": "",
+        "heading_3": "Doften håller längre.",
+        "text": "<p>Duschgelen har samma doftkomposition som UTIQUE-parfymen. Börja i duschen och avsluta med parfymen, så bygger du doften i två lager som håller i sig längre under dagen.</p>",
+        "use_product_image": true,
+        "eq_a": "Duschgel",
+        "eq_b": "Parfym",
+        "eq_result": "Doft i två lager",
+        "timeline_enable": true,
+        "timeline_title": "Så bygger lagren doften",
+        "bar_1_label": "Parfym ensam",
+        "bar_1_note": "Bleknar under dagen",
+        "bar_1_value": 50,
+        "bar_2_label": "Duschgel + parfym",
+        "bar_2_note": "Förstärkt och förlängd",
+        "bar_2_value": 90,
+        "axis": "Morgon, Lunch, Eftermiddag, Kväll",
+        "footnote": "Illustration. Hur länge doften märks varierar med hudtyp och mängd.",
+        "button_label": "Hitta parfymen",
+        "button_link": "shopify://collections/all",
+        "padding_top": 96,
+        "padding_bottom": 96
       }
     },
     "fmx_stacks_up": {
       "type": "fmx-stacks-up",
       "blocks": {
+        "ph_stack_1": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "Feromoninfunderad",
+            "stack_subheading": "Feromoner i formulan",
+            "dupes_mark": "no"
+          }
+        },
         "stack_bYEPRF": {
           "type": "stack",
           "settings": {
@@ -266,14 +308,6 @@
           "settings": {
             "stack_heading": "60 dagars doftgaranti",
             "stack_subheading": "Tillgodohavande eller doftbyte om doften inte passar",
-            "dupes_mark": "no"
-          }
-        },
-        "ph_stack_1": {
-          "type": "stack",
-          "settings": {
-            "stack_heading": "Feromoninfunderad",
-            "stack_subheading": "Feromoner i formulan",
             "dupes_mark": "no"
           }
         }
@@ -637,159 +671,127 @@
         "padding_bottom": 96
       }
     },
+    "fmx_faq": {
+      "type": "fmx-faq",
+      "blocks": {
+        "ph_faq_1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Vad betyder feromoninfunderad?",
+            "row_content": "<p>Formulan innehåller feromoner som en del av doftupplevelsen. Du använder duschgelen precis som vanligt, och doften följer med dig när du kliver ur duschen.</p>"
+          }
+        },
+        "ph_faq_2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Kommer andra att märka skillnad?",
+            "row_content": "<p>Det första som märks är doften. Hur den upplevs varierar från person till person, så vi lovar ingen särskild effekt. Vill du att doften ska hålla längre, avsluta med UTIQUE-parfymen i samma doft.</p>"
+          }
+        },
+        "collapsible_row_1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Vad gör UTIQUE-duschgelen speciell?",
+            "row_content": "<p>UTIQUE-duschgelen förvandlar din duschritual till en fascinerande upplevelse som skämmer bort dina sinnen. Tack vare innovativa ingredienser förbättrar den hudens kondition och gör huden silkeslen, omsluten av förföriska doftkompositioner med en lugnande effekt.</p><p>Resultatet? Du känner dig helt avslappnad. Unna dig en stund av oförglömlig njutning med den lyxiga UTIQUE-duschgelen.</p>"
+          }
+        },
+        "collapsible_row_2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Vad är Biohydration Plus™?",
+            "row_content": "<p>Biohydration Plus™ är en innovativ sammansättning som är speciellt utvald för FM World. Den bidrar till att förbättra hudens kondition och ger en behaglig känsla av återfuktning.</p><p>Formulan rengör skonsamt och torkar inte ut huden, så att huden känns mjuk och silkeslen efter varje dusch.</p>"
+          }
+        },
+        "collapsible_row_3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Kan jag använda den tillsammans med min parfym?",
+            "row_content": "<p>Ja! UTIQUE-duschgelen är utvecklad med samma förfinade doftkompositioner som UTIQUE-parfymerna. Använd duschgelen som första steg i din doftlayering för att förstärka och förlänga doften under dagen.</p>"
+          }
+        },
+        "collapsible_row_4": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Hur länge håller doften efter duschen?",
+            "row_content": "<p>Duschgelen lämnar en fascinerande och avkopplande doft på huden. Hur länge doften sitter kvar varierar med hudtyp och hur mycket du använder. För bästa resultat torkar du huden försiktigt och kompletterar gärna med din favoritparfym.</p>"
+          }
+        },
+        "collapsible_row_5": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Är era duschgeler veganska och djurförsöksfria?",
+            "row_content": "<p>Ja. Våra duschgeler är <strong>veganska</strong> och <strong>djurförsöksfria</strong>.</p>"
+          }
+        },
+        "collapsible_row_6": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Kan jag returnera om jag inte gillar doften?",
+            "row_content": "<p>Ja, du har 14 dagars ångerrätt. Vi har dessutom en 60 dagars doftgaranti: passar doften inte kan du få tillgodohavande eller byta till en annan doft. Vid doftbyte betalar du bara frakten. Garantin gäller en gång per kund och ger inte pengar tillbaka. Alla villkor finns i vår <a href=\"/policies/refund-policy\">återbetalningspolicy</a>.</p>"
+          }
+        },
+        "collapsible_row_7": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Hur lång är leveranstiden?",
+            "row_content": "<p>Vi behandlar din beställning inom 1–2 arbetsdagar. Därefter tar leveransen 3–5 arbetsdagar. Vi skickar till Sverige, Danmark och Finland.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "ph_faq_1",
+        "ph_faq_2",
+        "collapsible_row_1",
+        "collapsible_row_2",
+        "collapsible_row_3",
+        "collapsible_row_4",
+        "collapsible_row_5",
+        "collapsible_row_6",
+        "collapsible_row_7"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "Vanliga frågor",
+        "heading_alignment": "center",
+        "closing_text": "",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": false,
+        "padding_top": 96,
+        "padding_bottom": 80
+      }
+    },
+    "fmx_product_rail": {
+      "type": "fmx-product-rail",
+      "settings": {
+        "heading": "Upptäck våra nya dofter",
+        "collection": "new",
+        "products_count": 10,
+        "color_scheme": "scheme-1",
+        "padding_top": 16,
+        "padding_bottom": 80
+      }
+    },
+    "fmx_scent_notes": {
+      "type": "fmx-scent-notes",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-4",
+        "band_background": "#000000",
+        "heading": "Doftnoter",
+        "label_top": "Topp",
+        "label_heart": "Hjärta",
+        "label_base": "Bas",
+        "show_attributes": true,
+        "label_family": "Doftfamilj",
+        "label_occasion": "Tillfälle",
+        "label_season": "Säsong",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
     "floating-atc": {
       "type": "floating-atc",
       "settings": {}
-    },
-    "ph_benefits": {
-      "type": "ph-benefits",
-      "blocks": {
-        "ph_benefit_1": {
-          "type": "benefit",
-          "settings": {
-            "icon": "flame",
-            "title": "Feromoninfunderad",
-            "text": "Feromoner i formulan ger doften en extra dimension."
-          }
-        },
-        "ph_benefit_2": {
-          "type": "benefit",
-          "settings": {
-            "icon": "layers",
-            "title": "Samma doft som parfymen",
-            "text": "Samma doftkomposition som UTIQUE-parfymen."
-          }
-        },
-        "ph_benefit_3": {
-          "type": "benefit",
-          "settings": {
-            "icon": "drop",
-            "title": "Biohydration Plus™",
-            "text": "Rengör skonsamt och torkar inte ut huden."
-          }
-        },
-        "ph_benefit_4": {
-          "type": "benefit",
-          "settings": {
-            "icon": "leaf",
-            "title": "Vegansk formula",
-            "text": "Vegansk och djurförsöksfri."
-          }
-        }
-      },
-      "block_order": [
-        "ph_benefit_1",
-        "ph_benefit_2",
-        "ph_benefit_3",
-        "ph_benefit_4"
-      ],
-      "settings": {
-        "heading_1": "Feromoner i formulan.",
-        "heading_2": "Gjord för att märkas.",
-        "image": "shopify://shop_images/utique-pheromone-mood-1_47b3284e-b72a-4a0b-aebf-6b10d4e7db2a.png",
-        "badge_top": "Med",
-        "badge_main": "Feromoner",
-        "badge_bottom": "i formulan",
-        "padding_top": 96,
-        "padding_bottom": 96,
-        "eyebrow": "Feromoninfunderad duschgel"
-      }
-    },
-    "ph_duo": {
-      "type": "ph-duo",
-      "blocks": {
-        "ph_item_1": {
-          "type": "item",
-          "settings": {
-            "icon": "sparkle",
-            "text": "Sammetslent skum"
-          }
-        },
-        "ph_item_2": {
-          "type": "item",
-          "settings": {
-            "icon": "drop",
-            "text": "Torkar inte ut huden"
-          }
-        },
-        "ph_item_3": {
-          "type": "item",
-          "settings": {
-            "icon": "leaf",
-            "text": "Vegansk & djurförsöksfri"
-          }
-        },
-        "ph_step_1": {
-          "type": "step",
-          "settings": {
-            "title": "Löddra in.",
-            "text": "Massera in en liten mängd på blöt hud."
-          }
-        },
-        "ph_step_2": {
-          "type": "step",
-          "settings": {
-            "title": "Skölj och klappa torrt.",
-            "text": "Gnid inte, så stannar doften kvar."
-          }
-        },
-        "ph_step_3": {
-          "type": "step",
-          "settings": {
-            "title": "Avsluta med parfymen.",
-            "text": "Samma doft i parfymform."
-          }
-        }
-      },
-      "block_order": [
-        "ph_item_1",
-        "ph_item_2",
-        "ph_item_3",
-        "ph_step_1",
-        "ph_step_2",
-        "ph_step_3"
-      ],
-      "settings": {
-        "heading_1": "Sammetslent skum.",
-        "heading_2": "Silkeslen hud.",
-        "image": "shopify://shop_images/utique-lather-1_40508a58-94e3-4512-a18f-34051c84fa35.png",
-        "use_product_image": true,
-        "steps_title": "Så använder du den",
-        "padding_top": 96,
-        "padding_bottom": 96,
-        "background": "white",
-        "media_right": false,
-        "eyebrow": "Känslan i duschen"
-      }
-    },
-    "ph_layering": {
-      "type": "ph-layering",
-      "settings": {
-        "eyebrow": "Doftlayering",
-        "heading_1": "Duschgel först, parfym ovanpå.",
-        "heading_2": "",
-        "heading_3": "Doften håller längre.",
-        "text": "<p>Duschgelen har samma doftkomposition som UTIQUE-parfymen. Börja i duschen och avsluta med parfymen, så bygger du doften i två lager som håller i sig längre under dagen.</p>",
-        "use_product_image": true,
-        "eq_a": "Duschgel",
-        "eq_b": "Parfym",
-        "eq_result": "Doft i två lager",
-        "timeline_enable": true,
-        "timeline_title": "Så bygger lagren doften",
-        "bar_1_label": "Parfym ensam",
-        "bar_1_note": "Bleknar under dagen",
-        "bar_1_value": 50,
-        "bar_2_label": "Duschgel + parfym",
-        "bar_2_note": "Förstärkt och förlängd",
-        "bar_2_value": 90,
-        "axis": "Morgon, Lunch, Eftermiddag, Kväll",
-        "footnote": "Illustration. Hur länge doften märks varierar med hudtyp och mängd.",
-        "button_label": "Hitta parfymen",
-        "button_link": "shopify://collections/all",
-        "padding_top": 96,
-        "padding_bottom": 96,
-        "background": "cream"
-      }
     }
   },
   "order": [
