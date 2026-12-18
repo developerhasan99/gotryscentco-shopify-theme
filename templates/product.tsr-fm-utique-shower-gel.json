@@ -78,8 +78,8 @@
         "fmx_font_body": "figtree_n4",
         "fmx_font_heading": "figtree_n8",
         "enable_sticky_info": true,
-        "marketing_entry_id": "321875214558",
         "color_scheme": "scheme-1",
+        "marketing_entry_id": "321875214558",
         "media_size": "large",
         "constrain_to_viewport": true,
         "media_fit": "contain",
@@ -657,6 +657,7 @@
         "review_QAPKDg",
         "review_jY4F7Y"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-2",
         "heading": "Gå med i 10 000+ nöjda kunder",
