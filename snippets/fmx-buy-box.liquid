@@ -5,6 +5,7 @@
 
   Params:
   - default_size: size preselected, matched against the variant title, e.g. '200'
+  - size_order: sizes left to right, e.g. '180,435'; blank = the product's own order
 {% endcomment %}
 {% liquid
   assign product_form_id = 'product-form-' | append: section.id
@@ -18,6 +19,10 @@
       endif
     endfor
   endif
+
+  # One pass per listed size, then a 'rest' pass for variants not listed
+  assign bb_sizes = size_order | default: '' | remove: ' ' | split: ','
+  assign bb_passes = size_order | default: '' | remove: ' ' | append: ',rest' | split: ','
 %}
 
 {% unless product.available %}
@@ -28,7 +33,21 @@
       <h2 class="pm-eyebrow pm-size-head__label" id="fmx-size-label-{{ section.id }}">{{ 'ts_l10n.valj_storlek' | t }}</h2>
     </div>
     <div class="pm-sizes" id="variant-selector" role="group" aria-labelledby="fmx-size-label-{{ section.id }}">
+      {%- for bb_pass in bb_passes -%}
+      {%- if bb_pass == blank -%}{%- continue -%}{%- endif -%}
       {%- for variant in product.variants -%}
+        {%- liquid
+          assign bb_match = 'rest'
+          for bb_size in bb_sizes
+            if variant.title contains bb_size
+              assign bb_match = bb_size
+              break
+            endif
+          endfor
+          if bb_match != bb_pass
+            continue
+          endif
+        -%}
         <button
           type="button"
           class="variant-button pm-size{% if variant.id == selected_variant.id %} is-selected{% endif %}"
@@ -39,6 +58,7 @@
           data-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | escape }}{% endif %}">
           <span class="pm-size__title">{{ variant.title }}</span>
         </button>
+      {%- endfor -%}
       {%- endfor -%}
     </div>
   {%- endif -%}

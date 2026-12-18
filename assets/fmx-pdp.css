@@ -267,6 +267,38 @@
   cursor: default;
 }
 
+/* Candle page: counter left and arrows right in a bar under the photo; below 990 swipe only */
+.premium .pm-pdp .pm-gallery__bar {
+  display: none;
+}
+
+@media (min-width: 990px) {
+  .premium .pm-pdp .pm-gallery__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+  }
+}
+
+.premium .pm-pdp .pm-gallery__count {
+  font-size: 14px;
+  color: var(--pm-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.premium .pm-pdp .pm-gallery__arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.premium .pm-pdp .pm-gallery--bar .pm-gallery__arrow {
+  position: static;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
 /* The live gallery also hosts the Pair Scent desktop slot (fuel03-pair-scent v2d, shown by an A/B
    class); below 990 the gallery is a 2-column grid, so the slot spans both columns. */
 .premium .pm-pdp .pm-gallery > [class*="fuel03-pair-scent"] {

@@ -193,7 +193,12 @@
                 </div>
                 {%- else -%}
                 <div {{ block.shopify_attributes }}>
-                  {% render 'fmx-buy-box', default_size: block.settings.default_size %}
+                  {%- comment -%} Only the candle page orders its sizes by the block; the others keep the product's own order. {%- endcomment -%}
+                  {%- assign bb_size_order = '' -%}
+                  {%- if template.suffix == 'tsr-fm-utique-candle' or product.template_suffix == 'tsr-fm-utique-candle' -%}
+                    {%- assign bb_size_order = block.settings.size_order -%}
+                  {%- endif -%}
+                  {% render 'fmx-buy-box', default_size: block.settings.default_size, size_order: bb_size_order %}
                 </div>
                 {%- endif -%}
               {%- when 'shipping_text' -%}
@@ -1106,11 +1111,11 @@
       "name": "Feromon-märken",
       "limit": 1,
       "settings": [
-        { "type": "select", "id": "icon_1", "label": "Ikon 1", "default": "flame", "options": [ { "value": "flame", "label": "Låga" }, { "value": "layers", "label": "Lager" }, { "value": "leaf", "label": "Blad" }, { "value": "drop", "label": "Droppe" }, { "value": "sparkle", "label": "Gnista" }, { "value": "heart", "label": "Hjärta" } ] },
+        { "type": "select", "id": "icon_1", "label": "Ikon 1", "default": "flame", "options": [ { "value": "flame", "label": "Låga" }, { "value": "layers", "label": "Lager" }, { "value": "leaf", "label": "Blad" }, { "value": "drop", "label": "Droppe" }, { "value": "sparkle", "label": "Gnista" }, { "value": "heart", "label": "Hjärta" }, { "value": "diamond", "label": "Diamant" }, { "value": "shield", "label": "Sköld" } ] },
         { "type": "text", "id": "chip_1", "label": "Märke 1", "default": "Feromoninfunderad" },
-        { "type": "select", "id": "icon_2", "label": "Ikon 2", "default": "layers", "options": [ { "value": "flame", "label": "Låga" }, { "value": "layers", "label": "Lager" }, { "value": "leaf", "label": "Blad" }, { "value": "drop", "label": "Droppe" }, { "value": "sparkle", "label": "Gnista" }, { "value": "heart", "label": "Hjärta" } ] },
+        { "type": "select", "id": "icon_2", "label": "Ikon 2", "default": "layers", "options": [ { "value": "flame", "label": "Låga" }, { "value": "layers", "label": "Lager" }, { "value": "leaf", "label": "Blad" }, { "value": "drop", "label": "Droppe" }, { "value": "sparkle", "label": "Gnista" }, { "value": "heart", "label": "Hjärta" }, { "value": "diamond", "label": "Diamant" }, { "value": "shield", "label": "Sköld" } ] },
         { "type": "text", "id": "chip_2", "label": "Märke 2", "default": "Matchar UTIQUE-parfymen" },
-        { "type": "select", "id": "icon_3", "label": "Ikon 3", "default": "leaf", "options": [ { "value": "flame", "label": "Låga" }, { "value": "layers", "label": "Lager" }, { "value": "leaf", "label": "Blad" }, { "value": "drop", "label": "Droppe" }, { "value": "sparkle", "label": "Gnista" }, { "value": "heart", "label": "Hjärta" } ] },
+        { "type": "select", "id": "icon_3", "label": "Ikon 3", "default": "leaf", "options": [ { "value": "flame", "label": "Låga" }, { "value": "layers", "label": "Lager" }, { "value": "leaf", "label": "Blad" }, { "value": "drop", "label": "Droppe" }, { "value": "sparkle", "label": "Gnista" }, { "value": "heart", "label": "Hjärta" }, { "value": "diamond", "label": "Diamant" }, { "value": "shield", "label": "Sköld" } ] },
         { "type": "text", "id": "chip_3", "label": "Märke 3", "default": "Vegansk" }
       ]
     },
