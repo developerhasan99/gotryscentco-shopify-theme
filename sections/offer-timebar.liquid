@@ -12,7 +12,7 @@
     countdown), as a strip under the bar below that.
   - FUEL_04 multi-buy row (snippets/fuel04-announcement.liquid): still rendered, hidden unless its
     A/B class is on.
-  - Countdown labels per Weglot language (sv / da / fi / no), filled by the script below.
+  - Countdown labels per language (sv / da / fi / no), filled by the script below.
   - Ribbon progress (snippets/tb-ribbon-bar.liquid, "Ribbon progress" settings), classic style only, not on the
     Bundle & Save page: the Ribbon app's reward bar, restyled for the bar. After the countdown; without
     the countdown it gets its own slot after the offer.
@@ -370,14 +370,14 @@
           {%- endcase -%}</span>
           <span class="mgx-tb__clock" data-mgx-countdown data-deadline="{{ tb_date | escape }}" role="timer" aria-live="off">
             {%- if tb_date != blank -%}
-              <span class="mgx-tb__unit" data-mgx-days><span class="mgx-tb__num" data-unit="d">00</span><span class="mgx-tb__cap" data-cap="0" data-wg-notranslate>Dag</span></span>
+              <span class="mgx-tb__unit" data-mgx-days><span class="mgx-tb__num" data-unit="d">00</span><span class="mgx-tb__cap" data-cap="0">Dag</span></span>
               <i class="mgx-tb__sep" aria-hidden="true" data-mgx-days>:</i>
             {%- endif -%}
-            <span class="mgx-tb__unit"><span class="mgx-tb__num" data-unit="h">00</span><span class="mgx-tb__cap" data-cap="1" data-wg-notranslate>Tim</span></span>
+            <span class="mgx-tb__unit"><span class="mgx-tb__num" data-unit="h">00</span><span class="mgx-tb__cap" data-cap="1">Tim</span></span>
             <i class="mgx-tb__sep" aria-hidden="true">:</i>
-            <span class="mgx-tb__unit"><span class="mgx-tb__num" data-unit="m">00</span><span class="mgx-tb__cap" data-cap="2" data-wg-notranslate>Min</span></span>
+            <span class="mgx-tb__unit"><span class="mgx-tb__num" data-unit="m">00</span><span class="mgx-tb__cap" data-cap="2">Min</span></span>
             <i class="mgx-tb__sep" aria-hidden="true">:</i>
-            <span class="mgx-tb__unit"><span class="mgx-tb__num" data-unit="s">00</span><span class="mgx-tb__cap" data-cap="3" data-wg-notranslate>Sek</span></span>
+            <span class="mgx-tb__unit"><span class="mgx-tb__num" data-unit="s">00</span><span class="mgx-tb__cap" data-cap="3">Sek</span></span>
           </span>
 
           {%- unless tb_bs -%}{% render 'tb-ribbon-bar', section: section %}{%- endunless -%}
@@ -494,7 +494,7 @@
       tick();
       setInterval(tick, 1000);
 
-      // Labels under the numbers per Weglot language (as the old flip clock); falls back to Swedish
+      // Labels under the numbers per language (as the old flip clock); falls back to Swedish
       var caps = {
         sv: ['Dag', 'Tim', 'Min', 'Sek'],
         da: ['Dag', 'Timer', 'Min', 'Sek'],
@@ -505,19 +505,7 @@
         var set = caps[lang] || caps.sv;
         clock.querySelectorAll('[data-cap]').forEach(function (el) { el.textContent = set[+el.dataset.cap]; });
       }
-      function weglotLang() {
-        return (window.Weglot && typeof Weglot.getCurrentLang === 'function' && Weglot.getCurrentLang()) || (document.documentElement.lang || 'sv').slice(0, 2);
-      }
-      label(weglotLang());
-      function hook() {
-        if (window.Weglot && typeof Weglot.on === 'function') {
-          label(weglotLang());
-          Weglot.on('languageChanged', label);
-          return true;
-        }
-        return false;
-      }
-      if (!hook()) document.addEventListener('DOMContentLoaded', hook);
+      label((document.documentElement.lang || 'sv').slice(0, 2));
     })();
   </script>
 {%- endif -%}

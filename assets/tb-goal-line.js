@@ -99,22 +99,7 @@
     var text = root.querySelector('[data-tg-text]');
     var fill = root.querySelector('[data-tg-fill]');
     var marksEl = root.querySelector('[data-tg-marks]');
-    // Pages Weglot translated (da / fi / no): the texts come from the "Goal line, other languages" fields, one line
-    // each in the order below. Weglot does not translate what this script writes. Without all 7 lines: no line.
     var own = null;
-    var lang = (document.documentElement.getAttribute('data-wg-translated') || '').slice(0, 2).toLowerCase();
-    if (lang && lang !== 'sv') {
-      var names = ['empty', 'step', 'unlocked', 'done', 'pct', 'one', 'many'];
-      var all = {};
-      try { all = JSON.parse(root.querySelector('[data-tg-i18n]').textContent); } catch (e) { all = {}; }
-      var lines = String(all[lang] || '').split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
-      if (lines.length < names.length) {
-        root.remove();
-        return;
-      }
-      own = {};
-      names.forEach(function (n, i) { own[n] = lines[i]; });
-    }
     var src = function (attr, name) {
       if (own) return own[name] || '';
       var el = root.querySelector('.tb-goal__src [' + attr + '="' + name + '"]');

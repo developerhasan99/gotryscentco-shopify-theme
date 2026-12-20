@@ -44,12 +44,8 @@
 <ul class="fmx-pay-icons" role="list" aria-label="Betalningsmetoder">
   {%- for type in fmx_pay_types -%}
     {%- capture fmx_pay_icon -%}{{ type | strip | payment_type_svg_tag: class: 'fmx-pay-icons__icon' }}{%- endcapture -%}
-    {%- comment -%}
-      data-wg-notranslate: each icon carries its brand name as SVG <title> ("Visa"), and Weglot read
-      that as the Swedish verb ("Vis", "Vise", "Näytä" for screen readers on /da-dk /no-no /fi-fi).
-    {%- endcomment -%}
     {%- if fmx_pay_icon contains '<svg' -%}
-      <li data-wg-notranslate>{{ fmx_pay_icon }}</li>
+      <li>{{ fmx_pay_icon }}</li>
     {%- endif -%}
   {%- endfor -%}
 </ul>

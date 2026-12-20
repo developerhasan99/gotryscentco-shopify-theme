@@ -11,8 +11,7 @@
   Logic in assets/tb-goal-line.js. Tapping the line opens the cart drawer. Colours follow the bar: text and track
   from its Secondary colour, the marker fill from the background behind the line.
 
-  Texts: Swedish from the text fields; pages Weglot translated (da / fi / no) use the "Goal line, other languages"
-  fields, because Weglot does not translate text written by JS. A language without its 7 lines gets no line.
+  Texts: from the Swedish text fields.
   Markets: the "Markets" setting, empty = every market.
 
   Accepts:
@@ -113,8 +112,8 @@
     <span class="tb-goal__body">
       {%- if tg_kite -%}
         {%- comment -%}
-          Kite goals: every sentence is page HTML so Weglot translates it; each text part is its own block (Weglot
-          joins neighbouring inline tags into one untranslated sentence), the amount is its own element. The script
+          Kite goals: every sentence is page HTML; each text part is its own block,
+          the amount is its own element. The script
           shows one line and writes the amount.
         {%- endcomment -%}
         <div class="tb-goal__text tb-goal__kite" data-tg-kite aria-live="polite">

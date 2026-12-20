@@ -370,8 +370,8 @@ html.tg-has-strip:has(.section-header.shopify-section-header-sticky.scrolled-pas
   }
 }
 
-/* Kite goals (Goal source = Kite goals): one sentence per goal kind, written in the page for Weglot. Every text part
-   is its own block for Weglot, shown inline; the longer sentences may take two lines on narrow bars. */
+/* Kite goals (Goal source = Kite goals): one sentence per goal kind, written in the page. Every text part
+   is its own block, shown inline; the longer sentences may take two lines on narrow bars. */
 .tb-goal__kite {
   white-space: normal;
 }

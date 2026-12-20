@@ -41,7 +41,7 @@ TODO: Show bestseller tag if the product contains "bestseller" tag.
       if (window.__cardProductI18nInit) return;
       window.__cardProductI18nInit = true;
 
-      // Card price labels per Weglot language (falls back to "sv")
+      // Card price labels per language (falls back to "sv")
       var cardLabels = {
         sv: { startsAt: 'Från', discountOff: 'Av' },
         da: { startsAt: 'Fra', discountOff: 'Rabat' },
@@ -62,14 +62,8 @@ TODO: Show bestseller tag if the product contains "bestseller" tag.
       }
 
       document.addEventListener('DOMContentLoaded', function () {
-        var currentLang = (window.Weglot && typeof Weglot.getCurrentLang === 'function' && Weglot.getCurrentLang()) || 'sv';
+        var currentLang = 'sv';
         translateCardLabels(currentLang);
-
-        if (window.Weglot && typeof Weglot.on === 'function') {
-          Weglot.on('languageChanged', function (newLang) {
-            translateCardLabels(newLang);
-          });
-        }
       });
     })();
   </script>
