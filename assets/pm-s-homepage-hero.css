@@ -122,7 +122,7 @@
     text-align: center;
   }
 
-  /* As on federicomahora.co: the 12px stars run inline in front of the claim (one line there; a longer claim
+  /* As on the MAGYX reference store: the 12px stars run inline in front of the claim (one line there; a longer claim
      wraps under the stars like text, not in a column beside them). */
   .premium .pm-hero--overlay .pm-hero__eyebrow {
     display: block;

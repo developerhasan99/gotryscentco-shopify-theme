@@ -542,7 +542,7 @@
 
 /* ==== FM buy box for the tryscent.co buying blocks ===============================================
    The blocks keep tryscent.co's function (Tryscent+ membership, size selector, add to cart, bundle
-   upsell); the look is FM's (assets/pm-pdp.css on federicomahora.co, sections 4 and 6).
+   upsell); the look follows the reference store's (the MAGYX reference store, sections 4 and 6).
    - fmx-variant-selector / fmx-shipping-badges / fmx-payment-icons / tsr_block carry FM classes in
      their markup (pm-size, pm-btn pm-atc, pm-tier__save, fmx-offer);
    - the Tryscent+ app block (Subscribfy) and the "Inte din doft?" link are styled from outside.
