@@ -25,9 +25,9 @@
 
     {%- if request.page_type == 'index' -%}
       {%- case request.locale.iso_code -%}
-        {%- when 'da' -%}{%- assign go_home_t = 'Parfume der dufter som designerdufte – fra 148 kr | GoTryScent' -%}{%- assign go_home_d = 'Parfume der dufter som kendte designerdufte: eau de parfum fra 148 kr, 19–21 % parfumeolie, vegansk og uden dyreforsøg. 60 dages garanti.' -%}
-        {%- when 'fi' -%}{%- assign go_home_t = 'GoTryScent – Hajuvesidupet tunnetuista luksustuoksuista | 60 päivän takuu' -%}{%- assign go_home_d = 'GoTryScent tekee omia hajuvesiä, jotka ovat saaneet inspiraationsa tunnetuista designertuoksuista: 50 ml eau de parfum, 19–21 % tuoksuöljyä, vegaaninen ja eläinkokeeton. 60 päivän rahat takaisin -takuu.' -%}
-        {%- else -%}{%- assign go_home_t = 'Parfym dupes – lyxdofter från 199 kr | GoTryScent' -%}{%- assign go_home_d = 'Parfym dupes som doftar som kända lyxdofter: eau de parfum från 199 kr för 30 ml, 19–21 % doftolja, vegan. 60 dagars doftgaranti och leverans på 2–4 arbetsdagar.' -%}
+        {%- when 'da' -%}{%- assign go_home_t = 'Parfume der dufter som designerdufte – fra 148 kr | GoTryScent' -%}{%- assign go_home_d = 'Parfume der dufter som kendte designerdufte: eau de parfum fra 148 kr, 20 % parfumeolie, vegansk og uden dyreforsøg. 60 dages garanti.' -%}
+        {%- when 'fi' -%}{%- assign go_home_t = 'GoTryScent – Hajuvesidupet tunnetuista luksustuoksuista | 60 päivän takuu' -%}{%- assign go_home_d = 'GoTryScent tekee omia hajuvesiä, jotka ovat saaneet inspiraationsa tunnetuista designertuoksuista: 50 ml eau de parfum, 20 % tuoksuöljyä, vegaaninen ja eläinkokeeton. 60 päivän rahat takaisin -takuu.' -%}
+        {%- else -%}{%- assign go_home_t = 'Parfym dupes – lyxdofter från 199 kr | GoTryScent' -%}{%- assign go_home_d = 'Parfym dupes som doftar som kända lyxdofter: eau de parfum från 199 kr för 30 ml, 20 % doftolja, vegan. 60 dagars doftgaranti och leverans på 2–4 arbetsdagar.' -%}
       {%- endcase -%}
     <title>{{ go_home_t }}</title>
     <meta name="description" content="{{ go_home_d | escape }}">
