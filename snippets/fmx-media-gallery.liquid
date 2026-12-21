@@ -7,6 +7,8 @@
   set on the section (by ID, so the other entries, the perfume ads, stay off this page). Products tagged
   'own_gallery' show only their own images; tag 'local_image' picks the photo whose alt is bundle_<country> (fallback bundle_usd).
 
+  UTIQUE templates (candle, body balm, shower gel, massage oil): snippets/fmx-utique-gallery.liquid builds the slides instead.
+
   Candle template: from 990px a bar under the photo holds the counter (1 / 4) and the arrows; below 990px swipe only.
 
   Usage: {% render 'fmx-media-gallery' %}
@@ -40,10 +42,16 @@
   if template.suffix == 'tsr-fm-utique-candle' or product.template_suffix == 'tsr-fm-utique-candle'
     assign is_candle = true
   endif
-  # The shower gel and candle templates show every product photo
-  if product.template_suffix == 'tsr-fm-utique-shower-gel' or is_candle
-    assign image_mode = 'all'
+  # UTIQUE pages build their own slides, in every market and language
+  assign utique_kind = ''
+  assign gallery_suffix = product.template_suffix | default: ''
+  if template.suffix contains 'tsr-fm-utique-'
+    assign gallery_suffix = template.suffix
   endif
+  case gallery_suffix
+    when 'tsr-fm-utique-candle', 'tsr-fm-utique-body-balm', 'tsr-fm-utique-shower-gel', 'tsr-fm-utique-massage-oil'
+      assign utique_kind = gallery_suffix | remove: 'tsr-fm-utique-'
+  endcase
   if product.tags contains 'local_image'
     assign curr_currency = localization.country.iso_code | prepend: 'bundle_' | downcase
     assign image_mode = 'bundle_usd'
@@ -64,7 +72,7 @@
 
 <div id="pm-gallery-{{ gid }}" class="pm-gallery{% if is_candle %} pm-gallery--bar{% endif %}">
   <div class="pm-gallery__row">
-    {%- unless product.template_suffix == 'tsr-fm-utique-shower-gel' or is_candle -%}
+    {%- if utique_kind == '' -%}
     <div
       class="doftmatch-tooltip pm-badge pm-gallery__tag"
       tabindex="0"
@@ -77,9 +85,15 @@
         {{ 'ts_l10n.baserat_pa_verifierade_kundbetyg_av_doft' | t }}
       </span>
     </div>
-    {%- endunless -%}
+    {%- endif -%}
     <div id="productSwiper-{{ gid }}" class="swiper">
       <div class="swiper-wrapper">
+        {%- if utique_kind != '' -%}
+          {%- capture utique_slides -%}{%- render 'fmx-utique-gallery', product: product, kind: utique_kind -%}{%- endcapture -%}
+          {{- utique_slides -}}
+          {%- assign utique_parts = utique_slides | split: '<img' -%}
+          {%- assign slide_index = utique_parts.size | minus: 1 -%}
+        {%- else -%}
         {%- for fm_media in fm_images -%}
           {%- assign image = fm_media.preview_image -%}
           {%- assign slide_index = slide_index | plus: 1 -%}
@@ -97,9 +111,7 @@
           {%- liquid
             assign show_image = false
             assign img_alt = image.alt | downcase
-            if image_mode == 'all'
-              assign show_image = true
-            elsif image_mode == 'first' and forloop.first
+            if image_mode == 'first' and forloop.first
               assign show_image = true
             elsif image_mode == 'bundle_currency' and img_alt contains 'bundle_' and img_alt == curr_currency
               assign show_image = true
@@ -138,6 +150,7 @@
               class="{{ slide_class }} marketing_image">
           {%- endif -%}
         {%- endfor -%}
+        {%- endif -%}
       </div>
     </div>
     {%- capture gallery_arrows -%}
@@ -159,6 +172,9 @@
   <div class="pm-gallery__side">
     <div id="productThumbnails-{{ gid }}" class="swiper pm-gallery__thumbs">
       <div class="swiper-wrapper">
+        {%- if utique_kind != '' -%}
+          {%- render 'fmx-utique-gallery', product: product, kind: utique_kind, thumbs: true -%}
+        {%- else -%}
         {%- for fm_media in fm_images -%}
           <img
             id="slider-thumbnail-fm-{{ forloop.index0 }}"
@@ -173,9 +189,7 @@
           {%- liquid
             assign show_image = false
             assign img_alt = image.alt | downcase
-            if image_mode == 'all'
-              assign show_image = true
-            elsif image_mode == 'first' and forloop.first
+            if image_mode == 'first' and forloop.first
               assign show_image = true
             elsif image_mode == 'bundle_currency' and img_alt contains 'bundle_' and img_alt == curr_currency
               assign show_image = true
@@ -210,6 +224,7 @@
               class="{{ thumb_class }} marketing_image">
           {%- endif -%}
         {%- endfor -%}
+        {%- endif -%}
       </div>
     </div>
   </div>

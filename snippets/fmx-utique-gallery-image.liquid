@@ -1,0 +1,47 @@
+{% comment %}
+  fmx-utique-gallery-image: one slide or thumbnail of snippets/fmx-utique-gallery.liquid.
+
+  Params:
+  - image: a product image, or
+  - file: a theme asset (1080 x 1080)
+  - alt
+  - thumbs: true for a thumbnail
+  - first: true for the first slide (loads at once)
+{% endcomment %}
+{%- liquid
+  if image != blank
+    assign src_200 = image | image_url: width: 200, height: 200
+    assign src_750 = image | image_url: width: 750
+    assign src_1100 = image | image_url: width: 1100
+    assign src_1500 = image | image_url: width: 1500
+    assign width = image.width
+    assign height = image.height
+  else
+    assign asset = file | asset_url
+    assign src_200 = asset | append: '&width=200'
+    assign src_750 = asset | append: '&width=750'
+    assign src_1100 = asset
+    assign src_1500 = asset
+    assign width = 1080
+    assign height = 1080
+  endif
+-%}
+{%- if thumbs -%}
+  <img
+    src="{{ src_200 }}"
+    alt="{{ alt | escape }}"
+    height="150"
+    width="150"
+    loading="lazy"
+    class="productThumbnail swiper-slide">
+{%- else -%}
+  <img
+    src="{{ src_1500 }}"
+    srcset="{{ src_750 }} 750w, {{ src_1100 }} {% if image != blank %}1100w, {{ src_1500 }} 1500w{% else %}1080w{% endif %}"
+    sizes="(min-width: 990px) 50vw, 100vw"
+    alt="{{ alt | escape }}"
+    height="{{ height }}"
+    width="{{ width }}"
+    {% if first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+    class="productSwiperImage swiper-slide">
+{%- endif -%}

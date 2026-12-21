@@ -1,0 +1,82 @@
+{% comment %}
+  fmx-utique-gallery: the slides (or thumbnails) of the UTIQUE product pages, rendered by snippets/fmx-media-gallery.liquid
+  for the candle, body balm, shower gel and massage oil templates.
+
+  Order: the product's main photo, the scent notes image, the three images of the product type
+  (benefits, review, compare), then any other photos of the product.
+
+  The images with text exist in Swedish, Danish and Finnish and follow the page language (other languages: Swedish).
+  They are theme assets:
+  - utique-<kind>-<scent>-notes-<sv|da|fi>.webp  (<scent> is read from the product handle)
+  - utique-<kind>-<benefits|review|compare>-<sv|da|fi>.webp
+  A new scent: add its three notes files and its name to notes_scents below. A scent that is not listed gets no notes image.
+
+  Params:
+  - product
+  - kind: 'candle', 'body-balm', 'shower-gel' or 'massage-oil'
+  - thumbs: true for the thumbnail row
+{% endcomment %}
+{%- liquid
+  case kind
+    when 'candle'
+      assign notes_scents = 'ambergris,ambre-royal,black,bubble,flamingo,gold,malachite,midnight-drama,muffin,ruby,sexy-cashmere,violet-oud'
+    when 'body-balm'
+      assign notes_scents = 'amber,flamingo,grapefruit-and-orange-blossom,malachite,oud-and-rose'
+    when 'shower-gel'
+      assign notes_scents = 'amber,ambergris,ambre-royal,black,fig-leaves,flamingo,grapefruit-and-orange-blossom,liquid-leather,midnight-drama,muffin,oud-and-rose,ruby,sandalwood-and-patchouli,sexy-cashmere'
+    when 'massage-oil'
+      assign notes_scents = 'relaxing-ritual'
+  endcase
+  assign notes_scents = notes_scents | split: ','
+
+  assign lang = 'sv'
+  assign notes_word = 'doftnoter'
+  case request.locale.iso_code
+    when 'da'
+      assign lang = 'da'
+      assign notes_word = 'duftnoter'
+    when 'fi'
+      assign lang = 'fi'
+      assign notes_word = 'tuoksunuotit'
+  endcase
+
+  # utique-candle-ruby and utique-mini-duschgel-ruby-50ml both give 'ruby'
+  assign scent = product.handle | remove: 'utique-' | remove: 'mini-' | remove: '-50ml' | remove: 'candle-' | remove: 'body-balm-' | remove: 'kroppsbalsam-' | remove: 'shower-gel-' | remove: 'duschgel-' | remove: 'massage-oil-' | remove: 'massageolja-'
+  # There is one massage oil: found by title too, since its handle may have the words in another order
+  if kind == 'massage-oil'
+    assign title_handle = product.title | handleize
+    if title_handle contains 'relaxing-ritual' or product.handle contains 'relaxing-ritual'
+      assign scent = 'relaxing-ritual'
+    endif
+  endif
+
+  assign files = ''
+  if notes_scents contains scent
+    assign notes_lang = lang
+    # The Flamingo candle has its notes image in Swedish only
+    if kind == 'candle' and scent == 'flamingo'
+      assign notes_lang = 'sv'
+    endif
+    assign files = 'utique-' | append: kind | append: '-' | append: scent | append: '-notes-' | append: notes_lang | append: '.webp,'
+  endif
+  assign shared = 'benefits,review,compare' | split: ','
+  for name in shared
+    assign files = files | append: 'utique-' | append: kind | append: '-' | append: name | append: '-' | append: lang | append: '.webp,'
+  endfor
+  assign files = files | split: ','
+-%}
+{%- for image in product.images limit: 1 -%}
+  {%- render 'fmx-utique-gallery-image', image: image, alt: product.title, thumbs: thumbs, first: true -%}
+{%- endfor -%}
+{%- for file in files -%}
+  {%- liquid
+    assign alt = product.title
+    if file contains '-notes-'
+      assign alt = product.title | append: ', ' | append: notes_word
+    endif
+  -%}
+  {%- render 'fmx-utique-gallery-image', file: file, alt: alt, thumbs: thumbs -%}
+{%- endfor -%}
+{%- for image in product.images offset: 1 -%}
+  {%- render 'fmx-utique-gallery-image', image: image, alt: product.title, thumbs: thumbs -%}
+{%- endfor -%}
