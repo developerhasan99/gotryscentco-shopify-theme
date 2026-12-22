@@ -89,6 +89,24 @@
   {%- endif -%}
 
   {%- assign cp_pair = product.metafields.custom.concentration_pair.value -%}
+  {%- comment -%}
+    No metafield: the twin of an Intense product is the 20% product with the same number at the end of its title
+    ("... - No. 034"), not tagged Intense; 3-packs end in "No. 034, 3 x 50 ml" and don't match.
+  {%- endcomment -%}
+  {%- if cp_pair == blank and product.tags contains 'Intense' and product.title contains 'No. ' -%}
+    {%- assign cp_number = product.title | split: 'No. ' | last | strip -%}
+    {%- paginate collections.all.products by 250 -%}
+      {%- for cp_candidate in collections.all.products -%}
+        {%- if cp_candidate.id == product.id or cp_candidate.tags contains 'Intense' -%}{%- continue -%}{%- endif -%}
+        {%- unless cp_candidate.title contains 'No. ' -%}{%- continue -%}{%- endunless -%}
+        {%- assign cp_candidate_number = cp_candidate.title | split: 'No. ' | last | strip -%}
+        {%- if cp_candidate_number == cp_number -%}
+          {%- assign cp_pair = cp_candidate -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endpaginate -%}
+  {%- endif -%}
   {%- if cp_pair != blank and cp_pair.available -%}
     {%- assign cp_self_intense = false -%}
     {%- if product.tags contains 'Intense' -%}{%- assign cp_self_intense = true -%}{%- endif -%}
