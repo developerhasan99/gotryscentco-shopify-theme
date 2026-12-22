@@ -4,7 +4,8 @@
   Swiper 11 is loaded by layout/theme.liquid. Styles: assets/fmx-pdp.css (.premium .pm-pdp .pm-gallery...).
 
   Order: custom.fm_images, the product's own photos, then the images of the one marketing_images entry
-  set on the section (by ID, so the other entries, the perfume ads, stay off this page). Products tagged
+  set on the section (by ID, so the other entries, the perfume ads, stay off this page). On the intense-pdp
+  template the product's own photo comes first, before custom.fm_images. Products tagged
   'own_gallery' show only their own images; tag 'local_image' picks the photo whose alt is bundle_<country> (fallback bundle_usd).
 
   UTIQUE templates (candle, body balm, shower gel, massage oil): snippets/fmx-utique-gallery.liquid builds the slides instead.
@@ -35,6 +36,11 @@
   # New theme photos (custom.fm_images, list of files) go first; the product's own photos and the marketing
   # images follow as before. The live theme never reads this field (theme A/B test keeps live photos).
   assign fm_images = product.metafields.custom.fm_images.value
+  # Intense PDP template: the product's own photo leads, the fm_images follow
+  assign gallery_order = 'fm,product' | split: ','
+  if template.suffix == 'intense-pdp'
+    assign gallery_order = 'product,fm' | split: ','
+  endif
 
   # Which product images make the gallery: the first image, the visitor's currency bundle image, or the USD bundle image
   assign image_mode = 'first'
@@ -94,6 +100,8 @@
           {%- assign utique_parts = utique_slides | split: '<img' -%}
           {%- assign slide_index = utique_parts.size | minus: 1 -%}
         {%- else -%}
+        {%- for gallery_part in gallery_order -%}
+        {%- if gallery_part == 'fm' -%}
         {%- for fm_media in fm_images -%}
           {%- assign image = fm_media.preview_image -%}
           {%- assign slide_index = slide_index | plus: 1 -%}
@@ -107,6 +115,7 @@
             {% if slide_index == 1 %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
             class="{{ slide_class }}">
         {%- endfor -%}
+        {%- else -%}
         {%- for image in product.images -%}
           {%- liquid
             assign show_image = false
@@ -135,6 +144,8 @@
               {% if slide_index == 1 %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
               class="{{ slide_class }}">
           {%- endif -%}
+        {%- endfor -%}
+        {%- endif -%}
         {%- endfor -%}
         {%- for image in marketing_images -%}
           {%- if image != blank -%}
@@ -175,6 +186,8 @@
         {%- if utique_kind != '' -%}
           {%- render 'fmx-utique-gallery', product: product, kind: utique_kind, thumbs: true -%}
         {%- else -%}
+        {%- for gallery_part in gallery_order -%}
+        {%- if gallery_part == 'fm' -%}
         {%- for fm_media in fm_images -%}
           <img
             id="slider-thumbnail-fm-{{ forloop.index0 }}"
@@ -185,6 +198,7 @@
             loading="lazy"
             class="{{ thumb_class }}">
         {%- endfor -%}
+        {%- else -%}
         {%- for image in product.images -%}
           {%- liquid
             assign show_image = false
@@ -211,6 +225,8 @@
               loading="lazy"
               class="{{ thumb_class }}">
           {%- endif -%}
+        {%- endfor -%}
+        {%- endif -%}
         {%- endfor -%}
         {%- for image in marketing_images -%}
           {%- if image != blank -%}
