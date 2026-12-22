@@ -198,7 +198,12 @@
                   {%- if template.suffix == 'tsr-fm-utique-candle' or product.template_suffix == 'tsr-fm-utique-candle' -%}
                     {%- assign bb_size_order = block.settings.size_order -%}
                   {%- endif -%}
-                  {% render 'fmx-buy-box', default_size: block.settings.default_size, size_order: bb_size_order %}
+                  {%- if template.suffix == 'intense-pdp' -%}
+                    {%- comment -%} Intense page: size cards with badges and per-ml price, 20% / 30% Intense choice {%- endcomment -%}
+                    {% render 'fmx-intense-buy-box', default_size: block.settings.default_size, size_order: block.settings.size_order %}
+                  {%- else -%}
+                    {% render 'fmx-buy-box', default_size: block.settings.default_size, size_order: bb_size_order %}
+                  {%- endif -%}
                 </div>
                 {%- endif -%}
               {%- when 'shipping_text' -%}

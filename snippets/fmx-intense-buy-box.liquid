@@ -1,0 +1,211 @@
+{% comment %}
+  Buy box of the intense-pdp template (sections/fmx-main-product.liquid, "Quantity breaker" block with its switch
+  off). snippets/fmx-buy-box.liquid plus, from the FM redesign's snippets/fmx-variant-selector.liquid:
+  - size cards with "Mest populär" on 50 ml, "Bäst värde" on 100 ml and the price per ml,
+    and the "100 ml - vald av 8 av 10 kunder" line next to the heading;
+  - the concentration choice 20% / 30% Intense: not a variant. custom.concentration_pair (product reference, set on
+    both products) points at the twin; the product tagged 'Intense' is the 30% side. The twin card links there and
+    keeps the chosen size (#cp-<ml>). Hidden when the metafield is empty or the twin is sold out;
+  - the "Inte din doft?" finder link (snippets/fuel06-pdp-link.liquid).
+  Styles: assets/fmx-pdp.css (.pm-size...).
+
+  Params:
+  - default_size: size preselected, matched against the variant title, e.g. '50'
+  - size_order: sizes left to right, e.g. '100,50,30'; blank = the product's own order
+{% endcomment %}
+{% liquid
+  assign product_form_id = 'product-form-' | append: section.id
+  assign selected_variant = product.selected_or_first_available_variant
+  assign ib_default = default_size | default: '' | strip
+  if ib_default != blank and product.selected_variant == blank
+    for variant in product.variants
+      if variant.title contains ib_default and variant.available
+        assign selected_variant = variant
+        break
+      endif
+    endfor
+  endif
+
+  # One pass per listed size, then a 'rest' pass for variants not listed
+  assign ib_sizes = size_order | default: '' | remove: ' ' | split: ','
+  assign ib_passes = size_order | default: '' | remove: ' ' | append: ',rest' | split: ','
+%}
+
+{% unless product.available %}
+  {% render 'sold-out-alternative', product: product %}
+{% else %}
+  {%- if product.variants.size > 1 -%}
+    <div class="pm-size-head">
+      <h2 class="pm-eyebrow pm-size-head__label" id="fmx-size-label-{{ section.id }}">{{ 'ts_l10n.valj_storlek' | t }}</h2>
+      <span class="pm-size-head__hint">{{ 'ts_l10n.100_ml_vald_av_8_av_10_kunder' | t }}</span>
+    </div>
+    <div class="pm-sizes" id="variant-selector" role="group" aria-labelledby="fmx-size-label-{{ section.id }}">
+      {%- for ib_pass in ib_passes -%}
+      {%- if ib_pass == blank -%}{%- continue -%}{%- endif -%}
+      {%- for variant in product.variants -%}
+        {%- liquid
+          assign ib_match = 'rest'
+          for ib_size in ib_sizes
+            if variant.title contains ib_size
+              assign ib_match = ib_size
+              break
+            endif
+          endfor
+          if ib_match != ib_pass
+            continue
+          endif
+
+          assign ib_ml = 0
+          if variant.title contains '100'
+            assign ib_ml = 100
+          elsif variant.title contains '50'
+            assign ib_ml = 50
+          elsif variant.title contains '30'
+            assign ib_ml = 30
+          endif
+        -%}
+        <button
+          type="button"
+          class="variant-button pm-size{% if variant.id == selected_variant.id %} is-selected{% endif %}"
+          aria-pressed="{% if variant.id == selected_variant.id %}true{% else %}false{% endif %}"
+          {% unless variant.available %}aria-disabled="true" title="{{ 'products.product.sold_out' | t | escape }}"{% endunless %}
+          data-variant-id="{{ variant.id }}"
+          data-variant-ml="{{ ib_ml }}"
+          data-price="{{ variant.price | money | escape }}"
+          data-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | escape }}{% endif %}">
+          <span class="pm-size__title">{{ variant.title }}</span>
+          {%- if ib_ml == 50 -%}
+            <span class="pm-size__flag pm-size__flag--popular">{{ 'ts_l10n.mest_popular' | t }}</span>
+          {%- elsif ib_ml == 100 -%}
+            <span class="pm-size__flag pm-size__flag--value">{{ 'ts_l10n.bast_varde' | t }}</span>
+          {%- endif -%}
+          {%- if ib_ml > 0 -%}
+            <span class="pm-size__meta price-per-ml">{{ variant.price | times: 1.0 | divided_by: ib_ml | round | money }} / ml</span>
+          {%- endif -%}
+        </button>
+      {%- endfor -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  {%- assign cp_pair = product.metafields.custom.concentration_pair.value -%}
+  {%- if cp_pair != blank and cp_pair.available -%}
+    {%- assign cp_self_intense = false -%}
+    {%- if product.tags contains 'Intense' -%}{%- assign cp_self_intense = true -%}{%- endif -%}
+    {%- assign cp_word = 'ts_l10n.koncentration' | t -%}
+    <div class="pm-size-head">
+      <h2 class="pm-eyebrow pm-size-head__label" id="fmx-conc-label-{{ section.id }}">{{ 'ts_l10n.opt_choose_option' | t: option: cp_word }}</h2>
+    </div>
+    <div class="pm-sizes" id="concentration-swatch" role="group" aria-labelledby="fmx-conc-label-{{ section.id }}">
+      {%- for cp_side in (1..2) -%}
+        {%- liquid
+          assign cp_is_current = false
+          assign cp_is_intense = false
+          assign cp_product = cp_pair
+          if cp_side == 2
+            assign cp_is_intense = true
+          endif
+          if cp_is_intense == cp_self_intense
+            assign cp_product = product
+            assign cp_is_current = true
+          endif
+        -%}
+        {%- capture cp_inner -%}
+          {%- if cp_product.featured_image -%}
+            {{ cp_product.featured_image | image_url: width: 120 | image_tag: width: 44, height: 44, loading: 'lazy', alt: '', style: 'width:44px;height:44px;object-fit:cover;border-radius:8px;flex:none;' }}
+          {%- endif -%}
+          <span class="pm-size__title">{% if cp_is_intense %}30% Intense{% else %}20%{% endif %}</span>
+        {%- endcapture -%}
+        {%- if cp_is_current -%}
+          <div class="pm-size is-selected" aria-current="true" style="flex-direction:row;gap:8px;">{{ cp_inner }}</div>
+        {%- else -%}
+          <a href="{{ cp_product.url }}" class="pm-size" data-cp-link style="flex-direction:row;gap:8px;text-decoration:none;color:inherit;">{{ cp_inner }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <script>
+      (function () {
+        // Twin link keeps the chosen size: #cp-<ml>, picked up on arrival below. Only these links carry #cp-.
+        document.querySelectorAll('#concentration-swatch [data-cp-link]').forEach(function (link) {
+          link.addEventListener('click', function (event) {
+            var selected = document.querySelector('#variant-selector .is-selected');
+            var ml = selected ? selected.dataset.variantMl : '';
+            if (!ml || ml === '0') return;
+            event.preventDefault();
+            location.href = link.href.split('#')[0] + '#cp-' + ml;
+          });
+        });
+        document.addEventListener('DOMContentLoaded', function () {
+          var m = location.hash.match(/^#cp-(\d+)$/);
+          if (!m) return;
+          var button = document.querySelector('#variant-selector .variant-button[data-variant-ml="' + m[1] + '"]');
+          if (button && !button.classList.contains('is-selected')) button.click();
+          history.replaceState(null, '', location.pathname + location.search);
+        });
+      })();
+    </script>
+  {%- endif -%}
+
+  <product-form
+    class="product-form fmx-product-form"
+    data-hide-errors="{{ gift_card_recipient_feature_active }}"
+    data-section-id="{{ section.id }}">
+    {%- form 'product', product, id: product_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+      <input type="hidden" name="id" id="product-variant-id" value="{{ selected_variant.id }}" class="product-variant-id">
+      <div class="pm-subtotal">
+        <span>{{ 'ts_l10n.f62_delsumma' | t }}</span>
+        <span class="fmx-subtotal__price" id="product-price" role="status">
+          <span class="compare-price pm-subtotal__compare"{% unless selected_variant.compare_at_price > selected_variant.price %} style="display: none;"{% endunless %}>{{ selected_variant.compare_at_price | money }}</span>
+          <span class="current-price pm-subtotal__value">{{ selected_variant.price | money }}</span>
+        </span>
+      </div>
+      <button
+        type="submit"
+        name="add"
+        value="1"
+        class="atc-button cta_product_from_submit_btn button button--full-width button--primary pm-btn pm-btn--primary pm-atc"
+        aria-label="{{ 'products.product.add_to_cart' | t }}"
+        {% unless selected_variant.available %}disabled="disabled"{% endunless %}>
+        <span class="fmx-atc__label">{{ 'products.product.add_to_cart' | t }}</span>
+        {%- render 'loading-spinner' -%}
+      </button>
+      <div class="product-form__error-message-wrapper fmx-atc__error" role="alert" hidden>
+        <span class="svg-wrapper">{{- 'icon-error.svg' | inline_asset_content -}}</span>
+        <span class="product-form__error-message"></span>
+      </div>
+    {%- endform -%}
+  </product-form>
+
+  {%- if product.variants.size > 1 -%}
+    <script>
+      (function () {
+        var buttons = document.querySelectorAll('#variant-selector .variant-button');
+        var input = document.getElementById('product-variant-id');
+        buttons.forEach(function (button) {
+          button.addEventListener('click', function () {
+            if (button.getAttribute('aria-disabled') === 'true') return;
+            input.value = button.dataset.variantId;
+            document.querySelector('.atc-button').disabled = false;
+            buttons.forEach(function (b) {
+              b.classList.toggle('is-selected', b === button);
+              b.setAttribute('aria-pressed', b === button ? 'true' : 'false');
+            });
+            // Also the price in the sticky add to cart bar (sections/floating-atc.liquid)
+            document.querySelectorAll('.current-price').forEach(function (el) { el.innerHTML = button.dataset.price; });
+            var compare = document.querySelector('#product-price .compare-price');
+            compare.innerHTML = button.dataset.compare;
+            compare.style.display = button.dataset.compare ? '' : 'none';
+          });
+        });
+      })();
+    </script>
+  {%- endif -%}
+{% endunless %}
+
+{%- render 'fuel06-pdp-link' -%}
+
+{% render 'fmx-payment-icons' %}
+
+{%- capture ib_delivery -%}{{ 'ts_l10n.levereras_till' | t }} <span class="shipping_location">{{ localization.country.name }}</span> {{ 'ts_l10n.qb_delivery_days' | t }}{%- endcapture -%}
+{%- assign ib_guarantee = 'ts_l10n.qb_guarantee' | t -%}
+{% render 'fmx-shipping-badges', product: product, delivery_text: ib_delivery, guarantee_text: ib_guarantee, hide_carrier: true %}
