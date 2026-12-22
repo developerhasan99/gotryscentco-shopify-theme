@@ -55,7 +55,6 @@
             "default_join": false,
             "widget_template": "3",
             "template3_control_style": "checkbox",
-            "member_badge_image": "shopify://shop_images/MAGYX_VIP_Membership.webp",
             "always_show_widget": true,
             "hide_discount_badge": true,
             "hide_price": true,
@@ -69,7 +68,10 @@
             "show_quantity_breaker": false,
             "picker_collection": "",
             "size_order": "100,50,30",
-            "default_size": "50"
+            "default_size": "50",
+            "discount_percent": 0,
+            "discount_min_qty": 2,
+            "discount_ends": ""
           }
         }
       },
@@ -88,6 +90,7 @@
         "fmx_font_heading": "figtree_n8",
         "enable_sticky_info": true,
         "color_scheme": "scheme-1",
+        "marketing_entry_id": "",
         "media_size": "large",
         "constrain_to_viewport": true,
         "media_fit": "contain",
@@ -324,6 +327,7 @@
         "heading_1",
         "text_2"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-1",
         "video_start": 70,
