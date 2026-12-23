@@ -36,10 +36,13 @@
   # New theme photos (custom.fm_images, list of files) go first; the product's own photos and the marketing
   # images follow as before. The live theme never reads this field (theme A/B test keeps live photos).
   assign fm_images = product.metafields.custom.fm_images.value
-  # Intense PDP template: the product's own photo leads, the fm_images follow
+  # Intense PDP template: the product's own photo leads, the fm_images follow. With tag 'local_image' the first
+  # product photo still shows, before the visitor's bundle_<country> image (otherwise only that image shows).
   assign gallery_order = 'fm,product' | split: ','
+  assign product_photo_first = false
   if template.suffix == 'intense-pdp'
     assign gallery_order = 'product,fm' | split: ','
+    assign product_photo_first = true
   endif
 
   # Which product images make the gallery: the first image, the visitor's currency bundle image, or the USD bundle image
@@ -127,6 +130,9 @@
             elsif image_mode == 'bundle_usd' and img_alt contains 'bundle_usd'
               assign show_image = true
             endif
+            if product_photo_first and forloop.first
+              assign show_image = true
+            endif
             assign img_file = image.src | downcase
             if img_file contains 'magyx_math_'
               assign show_image = false
@@ -208,6 +214,9 @@
             elsif image_mode == 'bundle_currency' and img_alt contains 'bundle_' and img_alt == curr_currency
               assign show_image = true
             elsif image_mode == 'bundle_usd' and img_alt contains 'bundle_usd'
+              assign show_image = true
+            endif
+            if product_photo_first and forloop.first
               assign show_image = true
             endif
             assign img_file = image.src | downcase
