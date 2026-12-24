@@ -10,7 +10,9 @@
 
   UTIQUE templates (candle, body balm, shower gel, massage oil): snippets/fmx-utique-gallery.liquid builds the slides instead.
 
-  Candle template: from 990px a bar under the photo holds the counter (1 / 4) and the arrows; below 990px swipe only.
+  Candle and intense-pdp templates: from 990px a bar under the photo holds the counter (1 / 4) and the arrows; below
+  990px swipe only. Intense-pdp: product photo, the visitor's bundle_<country> image, then the images of the
+  intense_marketing_images entry of the page language.
 
   Usage: {% render 'fmx-media-gallery' %}
 {% endcomment %}
@@ -31,6 +33,27 @@
     endfor
   endunless
 
+  # Intense PDP template: the images of the intense_marketing_images entry of the page language (metaobjects
+  # swedish, danish, finnish, norwegian); Swedish when that entry has no images. A marketing_entry_id on the
+  # section still wins.
+  if template.suffix == 'intense-pdp' and marketing_images == nil
+    unless product.tags contains 'own_gallery'
+      assign intense_entry = 'swedish'
+      case request.locale.iso_code
+        when 'da'
+          assign intense_entry = 'danish'
+        when 'fi'
+          assign intense_entry = 'finnish'
+        when 'no', 'nb', 'nn'
+          assign intense_entry = 'norwegian'
+      endcase
+      assign marketing_images = shop.metaobjects.intense_marketing_images[intense_entry].images.value
+      if marketing_images == blank
+        assign marketing_images = shop.metaobjects.intense_marketing_images.swedish.images.value
+      endif
+    endunless
+  endif
+
   assign gid = section.id | default: product.id
 
   # New theme photos (custom.fm_images, list of files) go first; the product's own photos and the marketing
@@ -47,8 +70,9 @@
 
   # Which product images make the gallery: the first image, the visitor's currency bundle image, or the USD bundle image
   assign image_mode = 'first'
+  # is_candle: counter + arrows bar under the photo (candle and intense-pdp templates)
   assign is_candle = false
-  if template.suffix == 'tsr-fm-utique-candle' or product.template_suffix == 'tsr-fm-utique-candle'
+  if template.suffix == 'tsr-fm-utique-candle' or product.template_suffix == 'tsr-fm-utique-candle' or template.suffix == 'intense-pdp'
     assign is_candle = true
   endif
   # UTIQUE pages build their own slides, in every market and language
