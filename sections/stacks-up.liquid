@@ -74,7 +74,7 @@
             height="16"
             width="auto"
             alt="Icon">
-          <span class="leading-none">Håller i 12+ timmar</span>
+          <span class="leading-none">{% case request.locale.iso_code %}{% when 'da' %}Holder i 12+ timer{% when 'fi' %}Kestää 12+ tuntia{% else %}Håller i 12+ timmar{% endcase %}</span>
         </li>
 
         <li class="flex items-center gap-1.5">
