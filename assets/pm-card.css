@@ -540,22 +540,21 @@
   }
 }
 
-/* 10. Judge.me stars above the title (snippets/card-rating.liquid, reviews.rating metafields): five stars filled to the
-       rating in gold on line, then the muted "(count)". Not scoped to .premium because product-card.liquid sits outside it,
-       so the colours carry fallbacks. */
-.card-rating {
+/* 10. Judge.me stars under the title (snippets/product-card.liquid, show_rating; port of the tryscent.eu
+       mgx-card-rating): five stars filled to the rating in ink on line, then the muted "(count)".
+       Scoped to --product so the megamenu card's own .pm-card__rating (pm-stars) is untouched. */
+.premium .pm-card--product .pm-card__rating {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin: 0 0 6px;
+  margin: 6px 0 0;
   font-size: 11px;
-  letter-spacing: normal;
   line-height: 1;
-  color: var(--pm-muted, #6b6b6b);
+  color: var(--pm-muted);
 }
 
-.card-rating__stars {
-  --card-rating-pct: 0%;
+.premium .pm-card--product .pm-card__stars {
+  --pm-rating-pct: 0%;
   display: inline-block;
   font-family: Times, "Times New Roman", serif;
   font-size: 13px;
@@ -563,27 +562,27 @@
   line-height: 1;
 }
 
-.card-rating__stars::before {
+.premium .pm-card--product .pm-card__stars::before {
   content: "\2605\2605\2605\2605\2605";
-  background: linear-gradient(90deg, var(--pm-gold, #e5a00d) var(--card-rating-pct), var(--pm-line, #e7e7e7) var(--card-rating-pct));
+  background: linear-gradient(90deg, var(--pm-ink) var(--pm-rating-pct), var(--pm-line) var(--pm-rating-pct));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 @media (forced-colors: active) {
-  .card-rating__stars::before {
+  .premium .pm-card--product .pm-card__stars::before {
     background: none;
     -webkit-text-fill-color: currentColor;
   }
 }
 
 @media (min-width: 990px) {
-  .card-rating {
+  .premium .pm-card--product .pm-card__rating {
     font-size: 12px;
   }
 
-  .card-rating__stars {
+  .premium .pm-card--product .pm-card__stars {
     font-size: 14px;
   }
 }

@@ -1,0 +1,98 @@
+{%- comment -%}
+  hreflang for the three live storefronts: /sv-se, /fi-fi, /da-dk (added Dec 30 2026).
+  Shopify only emits x-default on this store, so the language alternates are added here.
+  Products, the home page and blog lists use the same handle in every language.
+  Collections, pages and articles with translated handles are listed in the snippet
+  go-hreflang-map (type:swedish,danish,finnish, separated by |). Articles not in the map
+  get no alternates, because many articles exist only for one market.
+  Add a line to go-hreflang-map when a handle is translated.
+{%- endcomment -%}
+{%- liquid
+  assign go_hl_root = routes.root_url
+  assign go_hl_ok = false
+  if go_hl_root == '/sv-se' or go_hl_root == '/fi-fi' or go_hl_root == '/da-dk'
+    assign go_hl_ok = true
+  endif
+  case request.locale.iso_code
+    when 'sv'
+      assign go_hl_col = 0
+    when 'da'
+      assign go_hl_col = 1
+    when 'fi'
+      assign go_hl_col = 2
+    else
+      assign go_hl_ok = false
+  endcase
+  if current_page != 1 or current_tags
+    assign go_hl_ok = false
+  endif
+  assign go_hl_type = ''
+  assign go_hl_prefix = ''
+  assign go_hl_sv = ''
+  assign go_hl_da = ''
+  assign go_hl_fi = ''
+  assign go_hl_need_map = false
+  case request.page_type
+    when 'index'
+      assign go_hl_prefix = ''
+    when 'product'
+      assign go_hl_prefix = '/products/' | append: product.handle
+    when 'list-collections'
+      assign go_hl_prefix = '/collections'
+    when 'blog'
+      assign go_hl_prefix = '/blogs/' | append: blog.handle
+    when 'collection'
+      assign go_hl_type = 'c'
+      assign go_hl_handle = collection.handle
+      assign go_hl_base = '/collections/'
+      assign go_hl_need_map = true
+    when 'page'
+      assign go_hl_type = 'p'
+      assign go_hl_handle = page.handle
+      assign go_hl_base = '/pages/'
+      assign go_hl_need_map = true
+    when 'article'
+      assign go_hl_type = 'a'
+      assign go_hl_handle = article.handle | split: '/' | last
+      assign go_hl_base = '/blogs/' | append: blog.handle | append: '/'
+      assign go_hl_need_map = true
+    else
+      assign go_hl_ok = false
+  endcase
+-%}
+{%- if go_hl_ok and go_hl_need_map -%}
+  {%- capture go_hl_map_text -%}{%- render 'go-hreflang-map' -%}{%- endcapture -%}
+  {%- liquid
+    assign go_hl_map = go_hl_map_text | strip | split: '|'
+    for go_hl_row in go_hl_map
+      assign go_hl_parts = go_hl_row | strip | split: ':'
+      if go_hl_parts[0] == go_hl_type
+        assign go_hl_h = go_hl_parts[1] | split: ','
+        if go_hl_h[go_hl_col] == go_hl_handle
+          assign go_hl_sv = go_hl_base | append: go_hl_h[0]
+          assign go_hl_da = go_hl_base | append: go_hl_h[1]
+          assign go_hl_fi = go_hl_base | append: go_hl_h[2]
+          break
+        endif
+      endif
+    endfor
+    if go_hl_sv == ''
+      if go_hl_type == 'a'
+        assign go_hl_ok = false
+      else
+        assign go_hl_sv = go_hl_base | append: go_hl_handle
+        assign go_hl_da = go_hl_sv
+        assign go_hl_fi = go_hl_sv
+      endif
+    endif
+  -%}
+{%- elsif go_hl_ok -%}
+  {%- assign go_hl_sv = go_hl_prefix -%}
+  {%- assign go_hl_da = go_hl_prefix -%}
+  {%- assign go_hl_fi = go_hl_prefix -%}
+{%- endif -%}
+{%- if go_hl_ok -%}
+<link rel="alternate" hreflang="sv-SE" href="{{ request.origin }}/sv-se{{ go_hl_sv }}">
+<link rel="alternate" hreflang="fi-FI" href="{{ request.origin }}/fi-fi{{ go_hl_fi }}">
+<link rel="alternate" hreflang="da-DK" href="{{ request.origin }}/da-dk{{ go_hl_da }}">
+{%- endif -%}
