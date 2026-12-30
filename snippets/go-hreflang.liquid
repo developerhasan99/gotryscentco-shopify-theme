@@ -23,7 +23,7 @@
     else
       assign go_hl_ok = false
   endcase
-  if current_page != 1 or current_tags
+  if go_hl_page > 1 or go_hl_tags != blank
     assign go_hl_ok = false
   endif
   assign go_hl_type = ''
