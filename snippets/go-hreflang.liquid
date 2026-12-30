@@ -93,9 +93,9 @@
   {%- assign go_hl_fi = go_hl_prefix -%}
 {%- endif -%}
 {%- if go_hl_ok -%}
-<link rel="alternate" hreflang="sv-SE" href="{{ request.origin }}/sv-se{{ go_hl_sv }}">
-<link rel="alternate" hreflang="fi-FI" href="{{ request.origin }}/fi-fi{{ go_hl_fi }}">
-<link rel="alternate" hreflang="da-DK" href="{{ request.origin }}/da-dk{{ go_hl_da }}">
+<link hreflang="sv-SE" href="{{ request.origin }}/sv-se{{ go_hl_sv }}" rel="alternate">
+<link hreflang="fi-FI" href="{{ request.origin }}/fi-fi{{ go_hl_fi }}" rel="alternate">
+<link hreflang="da-DK" href="{{ request.origin }}/da-dk{{ go_hl_da }}" rel="alternate">
 {%- endif -%}
 
 <meta name="go-hl-end" content="ok={{ go_hl_ok }} sv={{ go_hl_sv }} fi={{ go_hl_fi }} da={{ go_hl_da }}">
