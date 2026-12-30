@@ -1,4 +1,3 @@
-<meta name="go-hl-snippet" content="r={{ routes.root_url }} l={{ request.locale.iso_code }} t={{ request.page_type }}">
 {%- comment -%}
   hreflang for the three live storefronts: /sv-se, /fi-fi, /da-dk (added Dec 30 2026).
   Shopify only emits x-default on this store, so the language alternates are added here.
@@ -98,4 +97,3 @@
 <link hreflang="da-DK" href="{{ request.origin }}/da-dk{{ go_hl_da }}" rel="alternate">
 {%- endif -%}
 
-<meta name="go-hl-end" content="ok={{ go_hl_ok }} sv={{ go_hl_sv }} fi={{ go_hl_fi }} da={{ go_hl_da }}">
